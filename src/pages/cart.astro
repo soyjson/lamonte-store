@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CartCheckoutView from "../components/cart/CartCheckoutView";
+
+const isAuthenticated = Boolean(Astro.locals.user);
+---
+
+<Layout title="Keranjang & Checkout · Lamonte">
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-brand-green">
+        Belanja &amp; Pembayaran
+      </p>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink">
+        Keranjang &amp; Checkout
+      </h1>
+      <p class="mt-1 text-sm text-ink-muted">
+        Periksa jumlah barang, masukkan alamat pengiriman, dan buat pesanan.
+      </p>
+    </div>
+
+    <CartCheckoutView client:load isAuthenticated={isAuthenticated} />
+  </main>
+</Layout>

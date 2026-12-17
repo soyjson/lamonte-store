@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LoginForm from "../components/LoginForm";
+import { safeRedirect } from "../lib/redirect";
+
+const redirectTo = safeRedirect(Astro.url.searchParams.get("redirect"));
+const oauthError = Astro.url.searchParams.get("oauth_error");
+if (Astro.locals.user) return Astro.redirect(redirectTo);
+---
+
+<Layout title="Masuk · Lamonte">
+  <main class="mx-auto max-w-md px-4 py-12 sm:px-6">
+    <div class="space-y-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8">
+      <div class="space-y-2 text-center">
+        <img
+          src="/lamonte-logo.jpeg"
+          alt="Lamonte"
+          class="mx-auto h-9 w-auto object-contain"
+        />
+        <h1 class="text-xl font-extrabold tracking-tight text-ink">
+          Masuk ke Akun Lamonte
+        </h1>
+        <p class="text-xs text-ink-muted">
+          Kelola keranjang, pantau pesanan, dan chat langsung dengan admin.
+        </p>
+      </div>
+      <LoginForm client:load redirectTo={redirectTo} oauthError={oauthError} />
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,80 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductDetailPanel from "../../components/products/ProductDetailPanel";
+import { api, ApiError } from "../../lib/api";
+import { endpoints } from "../../lib/endpoints";
+import type { Product, ProductResponse } from "../../types/api";
+
+const slug = Astro.params.slug?.trim() ?? "";
+
+let product: Product | null = null;
+let notFound = false;
+let errorMessage: string | null = null;
+
+if (!slug) {
+  notFound = true;
+  Astro.response.status = 404;
+} else {
+  try {
+    const res = await api<ProductResponse>(endpoints.products.detail(slug));
+    product = res.data;
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 404) {
+      notFound = true;
+      Astro.response.status = 404;
+    } else {
+      Astro.response.status = 502;
+      errorMessage =
+        e instanceof ApiError
+          ? e.message || `Gagal memuat detail produk (${e.status}).`
+          : "Server tidak dapat dihubungi saat memuat produk.";
+    }
+  }
+}
+
+const pageTitle = product
+  ? `${product.name} · Lamonte`
+  : notFound
+    ? "Produk Tidak Ditemukan · Lamonte"
+    : "Gagal Memuat Produk · Lamonte";
+---
+
+<Layout title={pageTitle}>
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb">
+      <a
+        href="/products"
+        class="inline-flex items-center text-sm font-medium text-ink-muted hover:text-brand-green hover:underline"
+      >
+        ← Kembali ke Katalog Produk
+      </a>
+    </nav>
+
+    {
+      product ? (
+        <ProductDetailPanel client:load product={product} />
+      ) : notFound ? (
+        <section class="rounded-xl border border-neutral-200 bg-white p-8 text-center">
+          <h1 class="text-xl font-bold text-ink">Produk tidak ditemukan</h1>
+          <p class="mt-2 text-sm text-ink-muted">
+            Produk yang kamu cari mungkin sudah dihapus atau alamat slug tidak
+            valid.
+          </p>
+          <a
+            href="/products"
+            class="mt-4 inline-block rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white hover:bg-brand-green-dark"
+          >
+            Lihat Semua Produk
+          </a>
+        </section>
+      ) : (
+        <div
+          role="alert"
+          class="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        >
+          {errorMessage}
+        </div>
+      )
+    }
+  </main>
+</Layout>

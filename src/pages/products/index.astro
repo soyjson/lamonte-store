@@ -1,0 +1,49 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCatalog from "../../components/products/ProductCatalog";
+import { api, ApiError } from "../../lib/api";
+import { endpoints } from "../../lib/endpoints";
+import { parseProductSearchParams } from "../../lib/products-query";
+import type { ProductListResponse } from "../../types/api";
+
+const initialQuery = parseProductSearchParams(Astro.url.searchParams);
+
+let initialData: ProductListResponse | null = null;
+let initialError: string | null = null;
+
+try {
+  initialData = await api<ProductListResponse>(
+    endpoints.products.list(initialQuery),
+  );
+} catch (e) {
+  initialError =
+    e instanceof ApiError
+      ? e.message || `Gagal memuat produk (${e.status}).`
+      : "Server produk tidak dapat dihubungi.";
+}
+---
+
+<Layout title="Produk · Lamonte">
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-green">
+          Katalog Lamonte
+        </p>
+        <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink">
+          Semua Produk &amp; Paket Usaha
+        </h1>
+        <p class="mt-1 text-sm text-ink-muted">
+          Cari produk satuan atau paket usaha beserta harga grosir bertingkat.
+        </p>
+      </div>
+    </div>
+
+    <ProductCatalog
+      client:load
+      initialQuery={initialQuery}
+      initialData={initialData}
+      initialError={initialError}
+    />
+  </main>
+</Layout>

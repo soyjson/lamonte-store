@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AdminDashboard from "../../components/admin/AdminDashboard";
+import { api, ApiError } from "../../lib/api";
+import { endpoints } from "../../lib/endpoints";
+import { requireUser } from "../../lib/guard";
+import type { ProductListResponse, SalesReportResponse } from "../../types/api";
+
+const user = requireUser(Astro, ["admin"]);
+if (user instanceof Response) return user;
+
+const [productsResult, reportResult] = await Promise.allSettled([
+  api<ProductListResponse>(
+    endpoints.products.list({ page: 1, limit: 50 }),
+    {},
+    Astro.locals.token,
+  ),
+  api<SalesReportResponse>(
+    endpoints.admin.salesReport(),
+    {},
+    Astro.locals.token,
+  ),
+]);
+
+for (const res of [productsResult, reportResult]) {
+  if (
+    res.status === "rejected" &&
+    res.reason instanceof ApiError &&
+    res.reason.status === 401
+  ) {
+    return Astro.redirect(`/login?redirect=${encodeURIComponent("/admin")}`);
+  }
+}
+
+const initialProducts =
+  productsResult.status === "fulfilled" ? productsResult.value : null;
+const initialProductsError =
+  productsResult.status === "rejected"
+    ? productsResult.reason instanceof ApiError
+      ? productsResult.reason.message ||
+        `Gagal memuat daftar produk (${productsResult.reason.status}).`
+      : "Server produk tidak dapat dihubungi."
+    : null;
+
+const initialReport =
+  reportResult.status === "fulfilled" ? reportResult.value : null;
+const initialReportError =
+  reportResult.status === "rejected"
+    ? reportResult.reason instanceof ApiError
+      ? reportResult.reason.message ||
+        `Gagal memuat laporan penjualan (${reportResult.reason.status}).`
+      : "Server laporan tidak dapat dihubungi."
+    : null;
+---
+
+<Layout title="Panel Admin · Lamonte">
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-brand-green">
+        Manajemen Toko
+      </p>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink">
+        Panel Admin Lamonte
+      </h1>
+      <p class="mt-1 text-sm text-ink-muted">
+        Kelola penyesuaian stok, perubahan harga, produk baru, dan laporan
+        penjualan lunas.
+      </p>
+    </div>
+
+    <AdminDashboard
+      client:load
+      initialProducts={initialProducts}
+      initialProductsError={initialProductsError}
+      initialReport={initialReport}
+      initialReportError={initialReportError}
+    />
+  </main>
+</Layout>

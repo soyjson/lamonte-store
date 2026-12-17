@@ -1,0 +1,146 @@
+# Struktur Proyek — Lamonte Frontend Pretest
+
+Dokumen ini menjadi peta arsitektur dan pohon direktori aktual repositori. Wajib diperbarui setiap kali ada penambahan/penghapusan modul, rute, atau direktori utama.
+
+## 1. Pohon Direktori Utama
+
+```text
+lamonte-frontend-pretest/
+├── .agents/
+│   ├── rules/
+│   │   ├── project-architecture.md    # Stack terkunci, lapisan modul, & invarian keamanan
+│   │   └── documentation-lifecycle.md # Aturan changelog, laporan, & sinkronisasi docs
+│   └── skills/                        # Project-scoped skills (astro, react, tanstack-query, vitest, rhf, zod-4)
+├── .changelog/                        # Entri log perubahan per tugas
+├── docs/
+│   ├── DESIGN-SYSTEM.md               # Token UI kuning-hijau Lamonte & baseline Tailwind CSS v4
+│   ├── PROJECT-STRUCTURE.md           # Peta arsitektur & struktur direktori aktual
+│   └── plans/                         # Rencana kerja teknis (PLAN*.md)
+├── public/
+│   ├── favicon.ico
+│   ├── favicon.svg
+│   └── lamonte-logo.jpeg              # Logo resmi brand Lamonte (header & footer)
+├── src/
+│   ├── components/
+│   │   ├── admin/
+│   │   │   ├── AdminDashboard.tsx     # Shell 3 tab Panel Admin (Stok & Harga, Tambah Produk, Laporan)
+│   │   │   ├── CreateProductForm.tsx  # Form tambah produk baru + auto-slug & tier grosir
+│   │   │   ├── ProductPriceForm.tsx   # Form perubahan basePrice & tier grosir per produk
+│   │   │   ├── SalesReportSection.tsx # Filter periode, preset, KPI, & Top 5 Produk Terlaris
+│   │   │   └── StockAdjustmentForm.tsx # Tabel produk, form penyesuaian stok, & panel harga
+│   │   ├── cart/
+│   │   │   └── CartCheckoutView.tsx   # UI keranjang & form checkout (RHF + Zod v4 + toast)
+│   │   ├── orders/
+│   │   │   ├── OrderChatPanel.tsx     # Live chat REST cursor + WebSocket per order
+│   │   │   ├── OrderCountdown.tsx     # Countdown batas pembayaran berbasis deadline
+│   │   │   ├── OrderDetailView.tsx    # Detail pesanan, lookup nama produk, & batalkan pesanan
+│   │   │   └── OrderList.tsx          # Daftar pesanan + filter status
+│   │   ├── products/
+│   │   │   ├── PriceTierTable.tsx     # Tabel tier harga grosir + highlight tier aktif
+│   │   │   ├── ProductCard.tsx        # Kartu produk di katalog
+│   │   │   ├── ProductCatalog.tsx     # Island katalog (filter, debounce search, pagination)
+│   │   │   ├── ProductDetailPanel.tsx # Panel detail produk, stepper qty, & tambah keranjang
+│   │   │   └── ProductDetailPanel.test.tsx # Unit test komponen ProductDetailPanel
+│   │   ├── ui/
+│   │   │   ├── Alert.tsx              # Banner feedback (error, warning, success, info)
+│   │   │   ├── ConfirmDialog.tsx      # Modal dialog konfirmasi aksesibel (Esc, backdrop, scroll lock)
+│   │   │   ├── ConfirmDialog.test.tsx # Unit test komponen ConfirmDialog
+│   │   │   ├── Pagination.tsx         # Navigasi halaman aksesibel
+│   │   │   ├── StatusBadge.tsx        # Badge status umum & OrderStatusBadge
+│   │   │   └── Toaster.tsx            # Kontainer notifikasi toast global lintas islands
+│   │   ├── AuthStatus.astro           # Status sesi desktop/tablet (UserMenuPopover) & tombol Masuk
+│   │   ├── CartBadge.tsx              # Badge jumlah keranjang hydration-safe di navbar
+│   │   ├── LoginForm.tsx              # Form login (RHF + Zod, checkbox lihat sandi, Google OAuth)
+│   │   ├── LoginForm.test.tsx         # Unit test komponen LoginForm
+│   │   ├── MobileNavMenu.tsx          # Menu hamburger full-screen seluler via portal (100dvh)
+│   │   ├── MobileNavMenu.test.tsx     # Unit test komponen MobileNavMenu
+│   │   ├── PromoCodeButton.tsx        # Tombol salin kode voucher dengan notifikasi toast
+│   │   ├── Providers.tsx              # QueryClientProvider wrapper untuk React islands
+│   │   ├── UserMenuPopover.tsx        # Trigger nama user + hamburger & popover menu akun (md+)
+│   │   └── UserMenuPopover.test.tsx   # Unit test komponen UserMenuPopover
+│   ├── layouts/
+│   │   └── Layout.astro               # Shell HTML utama, promo bar, navbar responsif, Toaster, & footer
+│   ├── lib/
+│   │   ├── admin-query.ts             # TanStack Query options & mutasi admin (stok, harga, produk, laporan)
+│   │   ├── admin-schemas.ts           # Skema Zod v4 penyesuaian stok, tambah produk, harga, & filter laporan
+│   │   ├── admin-schemas.test.ts      # Unit test Vitest untuk admin-schemas.ts
+│   │   ├── api.ts                     # Fetch client SSR/browser + kelas ApiError
+│   │   ├── auth-api.ts                # Wrapper API browser dengan auto-redirect 401
+│   │   ├── chat-query.ts              # Helper REST chat (messages cursor & mark-read)
+│   │   ├── chat-ws.ts                 # Utilitas WebSocket chat (parser, dedupe, close 1008)
+│   │   ├── chat-ws.test.ts            # Unit test Vitest untuk chat-ws.ts
+│   │   ├── checkout-schema.ts         # Skema Zod v4 checkout & builder payload tanpa unitPrice
+│   │   ├── checkout-schema.test.ts    # Unit test Vitest untuk checkout-schema.ts
+│   │   ├── csrf.ts                    # Deteksi cross-site request (Sec-Fetch-Site / Origin)
+│   │   ├── endpoints.ts               # SSOT registry path REST & WebSocket backend
+│   │   ├── format.ts                  # Formatter IDR, tanggal lokal, & metadata status order
+│   │   ├── format.test.ts             # Unit test Vitest untuk format.ts
+│   │   ├── google-oauth.ts            # Helper server Google OAuth 2.0 (PKCE S256, state, cookie httpOnly)
+│   │   ├── google-oauth.test.ts       # Unit test Vitest untuk google-oauth.ts
+│   │   ├── google-oauth-errors.ts     # Mapper pesan error Google OAuth (browser-safe)
+│   │   ├── guard.ts                   # Helper SSR requireUser(ctx, roles?)
+│   │   ├── http.ts                    # Helper Response JSON (cache-control: no-store)
+│   │   ├── orders-query.ts            # TanStack Query options & mutasi checkout/cancel orders
+│   │   ├── pricing.ts                 # Kalkulasi tier harga grosir & validasi kuantitas
+│   │   ├── pricing.test.ts            # Unit test Vitest untuk pricing.ts
+│   │   ├── products-query.ts          # TanStack Query options, lookup map, & URL query helper produk
+│   │   ├── query-client.ts            # Factory/singleton QueryClient TanStack Query
+│   │   ├── redirect.ts                # Sanitasi parameter ?redirect= (anti open-redirect)
+│   │   ├── redirect.test.ts           # Unit test Vitest untuk safeRedirect
+│   │   └── session.ts                 # Manajemen cookie sesi httpOnly (lamonte_session)
+│   ├── pages/
+│   │   ├── admin/
+│   │   │   └── index.astro            # Halaman SSR Panel Admin (/admin, requireUser(["admin"]))
+│   │   ├── api/
+│   │   │   ├── auth/
+│   │   │   │   ├── google/
+│   │   │   │   │   ├── callback.ts    # BFF GET /api/auth/google/callback (tukar code & set sesi)
+│   │   │   │   │   └── index.ts       # BFF GET /api/auth/google (inisiasi PKCE + state)
+│   │   │   │   ├── login.ts           # BFF POST /api/auth/login (simpan token di cookie)
+│   │   │   │   └── logout.ts          # BFF POST /api/auth/logout (hapus cookie, 303 /)
+│   │   │   └── [...path].ts           # Catch-all BFF proxy /api/* (CSRF, Bearer, blokir webhooks/cron)
+│   │   ├── orders/
+│   │   │   ├── index.astro            # Halaman SSR daftar pesanan (/orders, requireUser)
+│   │   │   └── [id].astro             # Halaman SSR detail pesanan & live chat (/orders/[id], requireUser)
+│   │   ├── products/
+│   │   │   ├── index.astro            # Halaman SSR katalog produk (/products)
+│   │   │   └── [slug].astro           # Halaman SSR detail produk (/products/[slug])
+│   │   ├── cart.astro                 # Halaman keranjang & checkout (/cart)
+│   │   ├── index.astro                # Halaman beranda SSR (Hero Banner, carousel terlaris, & promo)
+│   │   └── login.astro                # Halaman login SSR + guard sudah login + penanganan oauth_error
+│   ├── stores/
+│   │   ├── cart.ts                    # Store keranjang Nanostores + persistensi localStorage v1
+│   │   ├── cart.test.ts               # Unit test jsdom untuk cart store
+│   │   ├── toast.ts                   # Store notifikasi toast global Nanostores (auto-dismiss & queue)
+│   │   └── toast.test.ts              # Unit test Vitest untuk toast store
+│   ├── styles/
+│   │   └── global.css                 # Entry Tailwind CSS v4, @theme Lamonte, & utility no-scrollbar
+│   ├── test/
+│   │   └── setup.ts                   # Setup global Vitest (@testing-library/jest-dom)
+│   ├── types/
+│   │   ├── api.ts                     # Kontrak tipe REST & WebSocket backend Hono Lamonte
+│   │   └── bff.ts                     # Kontrak respons BFF (tanpa ekspos token)
+│   ├── env.d.ts                       # Deklarasi App.Locals (user, token)
+│   └── middleware.ts                  # Verifikasi sesi cookie via /api/auth/me untuk halaman non-/api/
+├── .env.example                       # Contoh konfigurasi API_URL, GOOGLE_CLIENT_ID, & GOOGLE_CLIENT_SECRET
+├── AGENTS.md                          # Portal indeks aturan & perintah proyek (≤ 45 baris)
+├── astro.config.mjs                   # Konfigurasi Astro SSR, Node adapter, React, Tailwind, proxy /ws
+├── bun.lock                           # Lockfile resmi Bun
+├── laporan.md                         # Ringkasan progres & checkpoint pengembangan
+├── package.json                       # Manifest paket & skrip
+├── skills-lock.json                   # Lockfile project-scoped skills
+├── tsconfig.json                      # Konfigurasi TypeScript strict (Astro + React JSX + Bun)
+└── vitest.config.ts                   # Konfigurasi Vitest 5 (dir ./src, restoreMocks)
+```
+
+## 2. Tanggung Jawab Modul & Batasan
+
+| Path | Peran | Catatan / Batasan |
+| :--- | :--- | :--- |
+| `src/middleware.ts` | Memverifikasi cookie `lamonte_session` lewat `/api/auth/me` dan mengisi `Astro.locals.user` + `token`. | Melewati rute `/api/*` dan `/_*`; otomatis menghapus cookie bila menerima `401`. |
+| `src/pages/api/*` | Lapisan BFF: autentikasi email/Google OAuth PKCE, penyimpanan token di cookie `httpOnly`, proteksi CSRF, dan proxy ke `API_URL`. | Memblokir `/api/webhooks` dan `/api/cron`; timeout upstream 15 detik. |
+| `src/lib/*` | Utilitas inti lintas server/klien (`api`, `auth-api`, `endpoints`, `pricing`, `format`, `guard`, `csrf`, `session`, `redirect`, `google-oauth*`, query & schema fitur). | `api.ts` memanggil `API_URL` langsung di SSR dan same-origin di browser; `google-oauth.ts` hanya untuk server. |
+| `src/stores/*` | State reaktif lintas React islands berbasis Nanostores (`cart.ts`, `toast.ts`). | SSR-safe; sinkronisasi `localStorage` hanya berjalan di sisi klien. |
+| `src/components/*` | Komponen UI `.astro` dan React islands `.tsx` (`products`, `cart`, `orders`, `admin`, `ui`, navigasi responsif). | Gunakan `Providers.tsx` untuk island yang memakai TanStack Query. |
+| `src/types/*` | Kontrak tipe TypeScript untuk backend Hono (`api.ts`) dan BFF (`bff.ts`). | Semua uang berupa integer IDR; tanggal ISO 8601; token tidak pernah masuk respons BFF. |
+| `.agents/` & `docs/` | Aturan proyek, project skills, blueprint arsitektur, design system, dan rencana kerja. | Jaga sinkronisasi setiap kali struktur rute/modul berubah. |

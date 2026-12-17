@@ -1,22 +1,21 @@
-## Development
+# Lamonte Frontend Pretest — Aturan Proyek
 
-When starting the dev server, use background mode:
+Aplikasi web e-commerce Lamonte berbasis Astro 7 SSR (Node standalone), React 19 islands, Tailwind CSS v4, dan arsitektur BFF ke backend Hono. Aturan Global berlaku penuh (jangan diduplikasi di sini).
 
-```
-astro dev --background
-```
+## 1. Sumber Acuan & Prioritas Kebenaran
+- **Implementasi Aktual Menang:** Kode sumber di `src/`, kontrak API di `src/types/api.ts`, dan lockfile `bun.lock` adalah single source of truth.
+- **Blueprint & Tracking:** `docs/PROJECT-STRUCTURE.md`, `docs/DESIGN-SYSTEM.md`, `docs/plans/`, serta `.changelog/` + `laporan.md`.
+- **Aturan Domain Spesifik (`.agents/rules/`):**
+  - Arsitektur & Standar Teknis: `.agents/rules/project-architecture.md`
+  - Siklus Dokumentasi: `.agents/rules/documentation-lifecycle.md`
+- **Project Skills (`.agents/skills/`):** `astro`, `vercel-react-best-practices`, `tanstack-query`, `vitest`, `react-hook-form`, `zod-4` (terkunci di `skills-lock.json`).
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## 2. Alur Pengerjaan & Gerbang Persetujuan
+- Kerjakan **hanya tugas/fase yang diminta eksplisit**. Plan mengikuti mode eksekusi pilihan pengguna; default 1 fase per iterasi.
+- Setelah implementasi & verifikasi selesai, laporkan status: `IMPLEMENTED — AWAITING APPROVAL`.
+- Setelah disetujui pengguna: perbarui `.changelog/` + `laporan.md` serta sinkronkan `docs/PROJECT-STRUCTURE.md`. Dilarang commit/push otomatis tanpa instruksi.
 
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## 3. Tech Stack Terkunci & Perintah Utama
+- **Runtime / Package Manager:** Bun (`bun.lock`) & Node `>=22.23.4` (dilarang mencampur package manager lain).
+- **Dev Server (background):** `bun astro dev --background` (`stop` / `status` / `logs`).
+- **Perintah:** `bun run dev` | `bun run check` | `bun run test` | `bun run build`

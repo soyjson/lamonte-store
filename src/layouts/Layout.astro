@@ -1,0 +1,179 @@
+---
+import "../styles/global.css";
+import AuthStatus from "../components/AuthStatus.astro";
+import CartBadge from "../components/CartBadge";
+import MobileNavMenu from "../components/MobileNavMenu";
+import Toaster from "../components/ui/Toaster";
+
+interface Props {
+  title?: string;
+}
+const { title = "Lamonte · Grosir & Retail Pakaian Anak" } = Astro.props;
+const pathname = Astro.url.pathname;
+const user = Astro.locals.user;
+
+const navLinkClass = (active: boolean) =>
+  active
+    ? "rounded-lg bg-brand-green-soft px-3 py-1.5 text-sm font-semibold text-brand-green"
+    : "rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-ink";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-surface text-ink">
+    <div class="bg-brand-green text-white">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 text-xs sm:justify-between sm:px-6"
+      >
+        <p class="hidden font-medium sm:block">
+          Harga grosir otomatis bertingkat &amp; paket usaha siap kirim dari
+          konveksi.
+        </p>
+        <p class="flex flex-wrap items-center justify-center gap-1.5">
+          <span class="text-emerald-100">Promo aktif:</span>
+          <span
+            class="rounded bg-brand-yellow px-1.5 py-0.5 font-mono text-[11px] font-bold text-ink"
+          >
+            HEMAT10K
+          </span>
+          <span
+            class="rounded bg-brand-yellow px-1.5 py-0.5 font-mono text-[11px] font-bold text-ink"
+          >
+            DISKON10
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur">
+      <nav
+        aria-label="Navigasi utama"
+        class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3"
+      >
+        <div class="flex items-center gap-5">
+          <a
+            href="/"
+            aria-label="Lamonte Beranda"
+            class="flex shrink-0 items-center rounded-lg py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40"
+          >
+            <img
+              src="/lamonte-logo.jpeg"
+              alt="Lamonte"
+              class="h-8 w-auto object-contain sm:h-9"
+              decoding="async"
+              draggable="false"
+            />
+          </a>
+
+          <div class="hidden items-center gap-1 md:flex">
+            <a href="/" class={navLinkClass(pathname === "/")}>Beranda</a>
+            <a
+              href="/products"
+              class={navLinkClass(pathname.startsWith("/products"))}
+            >
+              Produk
+            </a>
+            <a
+              href="/cart"
+              class={`inline-flex items-center gap-1.5 ${navLinkClass(pathname === "/cart")}`}
+            >
+              <span>Keranjang</span>
+              <CartBadge client:load />
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden md:block">
+          <AuthStatus />
+        </div>
+
+        <MobileNavMenu client:load pathname={pathname} user={user} />
+      </nav>
+    </header>
+
+    <div class="flex-1 overflow-x-hidden">
+      <slot />
+    </div>
+
+    <Toaster client:load />
+
+    <footer class="mt-16 border-t border-neutral-200 bg-white">
+      <div
+        class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm sm:grid-cols-3 sm:px-6"
+      >
+        <div class="space-y-3">
+          <img
+            src="/lamonte-logo.jpeg"
+            alt="Lamonte"
+            class="h-8 w-auto object-contain"
+            loading="lazy"
+            draggable="false"
+          />
+          <p class="max-w-xs text-xs leading-relaxed text-ink-muted">
+            Supplier pakaian anak satuan, grosir bertingkat, dan paket usaha
+            untuk reseller Indonesia.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wide text-ink">
+            Belanja
+          </p>
+          <ul class="space-y-1.5 text-xs text-ink-muted">
+            <li>
+              <a href="/products" class="hover:text-brand-green hover:underline">
+                Semua Produk
+              </a>
+            </li>
+            <li>
+              <a
+                href="/products?isPackage=true"
+                class="hover:text-brand-green hover:underline"
+              >
+                Paket Usaha Reseller
+              </a>
+            </li>
+            <li>
+              <a href="/cart" class="hover:text-brand-green hover:underline">
+                Keranjang &amp; Checkout
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wide text-ink">
+            Akun &amp; Bantuan
+          </p>
+          <ul class="space-y-1.5 text-xs text-ink-muted">
+            <li>
+              <a href="/orders" class="hover:text-brand-green hover:underline">
+                Riwayat Pesanan &amp; Chat
+              </a>
+            </li>
+            <li>
+              <a href="/login" class="hover:text-brand-green hover:underline">
+                Masuk Akun
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-neutral-100 py-4 text-center text-xs text-ink-muted">
+        © {new Date().getFullYear()} Lamonte. Hak cipta dilindungi.
+      </div>
+    </footer>
+  </body>
+</html>

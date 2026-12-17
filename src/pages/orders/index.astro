@@ -1,0 +1,60 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import OrderList from "../../components/orders/OrderList";
+import { api, ApiError } from "../../lib/api";
+import { endpoints } from "../../lib/endpoints";
+import { requireUser } from "../../lib/guard";
+import type { OrderListResponse } from "../../types/api";
+
+const user = requireUser(Astro);
+if (user instanceof Response) return user;
+
+let initialData: OrderListResponse | null = null;
+let initialError: string | null = null;
+
+try {
+  initialData = await api<OrderListResponse>(
+    endpoints.orders.list,
+    {},
+    Astro.locals.token,
+  );
+} catch (e) {
+  if (e instanceof ApiError && e.status === 401) {
+    return Astro.redirect(`/login?redirect=${encodeURIComponent("/orders")}`);
+  }
+  initialError =
+    e instanceof ApiError
+      ? e.message || `Gagal memuat pesanan (${e.status}).`
+      : "Server pesanan tidak dapat dihubungi.";
+}
+---
+
+<Layout title="Pesanan · Lamonte">
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-green">
+          Transaksi
+        </p>
+        <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink">
+          Daftar Pesanan
+        </h1>
+        <p class="mt-1 text-sm text-ink-muted">
+          Pantau status pembayaran dan rincian pesanan kamu.
+        </p>
+      </div>
+      <a
+        href="/products"
+        class="rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark"
+      >
+        Belanja Lagi
+      </a>
+    </div>
+
+    <OrderList
+      client:load
+      initialData={initialData}
+      initialError={initialError}
+    />
+  </main>
+</Layout>

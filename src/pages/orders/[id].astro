@@ -1,0 +1,132 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import OrderChatPanel from "../../components/orders/OrderChatPanel";
+import OrderDetailView from "../../components/orders/OrderDetailView";
+import { api, ApiError } from "../../lib/api";
+import { endpoints } from "../../lib/endpoints";
+import { requireUser } from "../../lib/guard";
+import {
+  fetchProductLookupMap,
+  type ProductLookupMap,
+} from "../../lib/products-query";
+import type { OrderDetailResponse } from "../../types/api";
+
+const user = requireUser(Astro);
+if (user instanceof Response) return user;
+
+const rawId = Astro.params.id ?? "";
+const isPositiveInt = /^[1-9]\d*$/.test(rawId);
+const orderId = isPositiveInt ? Number(rawId) : NaN;
+
+let initialData: OrderDetailResponse | null = null;
+let initialProductMap: ProductLookupMap = {};
+let notFound = false;
+let forbidden = false;
+let initialError: string | null = null;
+
+if (!Number.isSafeInteger(orderId)) {
+  notFound = true;
+  Astro.response.status = 404;
+} else {
+  const [orderResult, productMapResult] = await Promise.allSettled([
+    api<OrderDetailResponse>(
+      endpoints.orders.detail(orderId),
+      {},
+      Astro.locals.token,
+    ),
+    fetchProductLookupMap(),
+  ]);
+
+  if (productMapResult.status === "fulfilled") {
+    initialProductMap = productMapResult.value;
+  }
+
+  if (orderResult.status === "fulfilled") {
+    initialData = orderResult.value;
+  } else {
+    const e = orderResult.reason;
+    if (e instanceof ApiError) {
+      if (e.status === 401) {
+        return Astro.redirect(
+          `/login?redirect=${encodeURIComponent(Astro.url.pathname)}`,
+        );
+      }
+      if (e.status === 404) {
+        notFound = true;
+        Astro.response.status = 404;
+      } else if (e.status === 403) {
+        forbidden = true;
+        Astro.response.status = 403;
+      } else {
+        Astro.response.status = 502;
+        initialError = e.message || `Gagal memuat detail pesanan (${e.status}).`;
+      }
+    } else {
+      Astro.response.status = 502;
+      initialError = "Server tidak dapat dihubungi saat memuat pesanan.";
+    }
+  }
+}
+
+const pageTitle = initialData
+  ? `Pesanan ${initialData.data.orderNumber} · Lamonte`
+  : notFound
+    ? "Pesanan Tidak Ditemukan · Lamonte"
+    : forbidden
+      ? "Akses Ditolak · Lamonte"
+      : "Detail Pesanan · Lamonte";
+---
+
+<Layout title={pageTitle}>
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb">
+      <a
+        href="/orders"
+        class="inline-flex items-center text-sm font-medium text-ink-muted hover:text-brand-green hover:underline"
+      >
+        ← Kembali ke Daftar Pesanan
+      </a>
+    </nav>
+
+    {
+      notFound ? (
+        <section class="rounded-xl border border-neutral-200 bg-white p-8 text-center">
+          <h1 class="text-xl font-bold text-ink">
+            Pesanan tidak ditemukan
+          </h1>
+          <p class="mt-2 text-sm text-ink-muted">
+            Nomor pesanan yang dicari tidak tersedia.
+          </p>
+          <a
+            href="/orders"
+            class="mt-4 inline-block rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white hover:bg-brand-green-dark"
+          >
+            Kembali ke Pesanan
+          </a>
+        </section>
+      ) : forbidden ? (
+        <section class="rounded border border-red-200 bg-red-50 p-6 text-center text-red-700">
+          <h1 class="text-lg font-bold">Akses Ditolak</h1>
+          <p class="mt-1 text-sm">
+            Kamu tidak memiliki izin untuk melihat pesanan ini.
+          </p>
+        </section>
+      ) : (
+        <div class="space-y-8">
+          <OrderDetailView
+            client:load
+            orderId={orderId}
+            initialData={initialData}
+            initialError={initialError}
+            initialProductMap={initialProductMap}
+          />
+          <OrderChatPanel
+            client:load
+            orderId={orderId}
+            currentUserId={user.id}
+          />
+        </div>
+      )
+    }
+  </main>
+</Layout>
