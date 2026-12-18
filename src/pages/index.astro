@@ -3,6 +3,9 @@ export const prerender = false;
 
 import Layout from "../layouts/Layout.astro";
 import PromoCodeButton from "../components/PromoCodeButton";
+import Alert from "../components/ui/Alert";
+import { badgeVariants } from "../components/ui/badge";
+import { buttonVariants } from "../components/ui/button";
 import { api, ApiError } from "../lib/api";
 import { endpoints } from "../lib/endpoints";
 import { formatIdr } from "../lib/format";
@@ -55,13 +58,13 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
           <div class="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href="/products"
-              class="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand-green px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-green-dark"
+              class={buttonVariants({ variant: "default", size: "lg" })}
             >
               Belanja Sekarang
             </a>
             <a
               href="/products?isPackage=true"
-              class="inline-flex min-h-11 items-center justify-center rounded-xl border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand-green hover:text-brand-green"
+              class={buttonVariants({ variant: "outline", size: "lg" })}
             >
               Lihat Paket Usaha
             </a>
@@ -90,9 +93,12 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
         <div class="lg:col-span-5">
           {
             heroProduct ? (
-              <div class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+              <div
+                data-slot="card"
+                class="rounded-2xl border border-neutral-200 bg-card p-5 text-card-foreground shadow-sm"
+              >
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center rounded-full bg-brand-yellow px-2.5 py-0.5 text-xs font-bold text-ink">
+                  <span class={badgeVariants({ variant: "yellow" })}>
                     #1 Paling Diminati
                   </span>
                   <span class="font-mono text-xs text-ink-muted">
@@ -122,7 +128,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
                         </p>
                       )}
                     </div>
-                    <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-brand-green tabular-nums">
+                    <span class={badgeVariants({ variant: "greenSoft", className: "bg-white tabular-nums" })}>
                       Stok {heroProduct.stock}
                     </span>
                   </div>
@@ -135,14 +141,17 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
                   </p>
                   <a
                     href={`/products/${encodeURIComponent(heroProduct.slug)}`}
-                    class="rounded-lg bg-brand-green px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-green-dark"
+                    class={buttonVariants({ variant: "default", size: "sm" })}
                   >
                     Lihat Produk
                   </a>
                 </div>
               </div>
             ) : (
-              <div class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+              <div
+                data-slot="card"
+                class="rounded-2xl border border-neutral-200 bg-card p-6 text-card-foreground shadow-sm"
+              >
                 <p class="text-xs font-semibold uppercase tracking-wide text-brand-green">
                   Keuntungan Belanja di Lamonte
                 </p>
@@ -175,7 +184,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
       </div>
     </section>
 
-    <!-- Section 2: Rekomendasi Produk Terlaris & Promo Diskon -->
+    <!-- Section 2: Rekomendasi Produk Terlaris (Grid Vertikal di Mobile) & Promo Diskon -->
     <section aria-labelledby="bestseller-heading" class="space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -194,7 +203,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
         </div>
         <a
           href="/products"
-          class="inline-flex min-h-11 items-center rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-green hover:text-brand-green"
+          class={buttonVariants({ variant: "outline", size: "lg", className: "rounded-lg px-4 py-2" })}
         >
           Lihat Semua Produk
         </a>
@@ -202,18 +211,16 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
 
       {
         loadError ? (
-          <div
-            role="alert"
-            class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-          >
-            {loadError}
-          </div>
+          <Alert variant="error">{loadError}</Alert>
         ) : featuredProducts.length === 0 ? (
-          <div class="rounded-xl border border-neutral-200 bg-white p-8 text-center text-sm text-ink-muted">
+          <div
+            data-slot="card"
+            class="rounded-xl border border-neutral-200 bg-card p-8 text-center text-sm text-ink-muted shadow-xs"
+          >
             Belum ada produk aktif untuk ditampilkan saat ini.
           </div>
         ) : (
-          <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {featuredProducts.map((product, index) => {
               const lowest = getLowestUnitPrice(product);
               const hasWholesale = lowest < product.basePrice;
@@ -225,7 +232,10 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
                   : `Terlaris #${index + 1}`;
 
               return (
-                <article class="group flex w-[76vw] max-w-xs shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all hover:border-brand-green/60 hover:shadow-sm sm:w-64 lg:w-auto lg:max-w-none">
+                <article
+                  data-slot="card"
+                  class="group flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-card text-card-foreground shadow-xs transition-all hover:border-brand-green/60 hover:shadow-sm"
+                >
                   <div>
                     <div
                       class={`flex items-center justify-between border-b px-4 py-3 ${
@@ -234,7 +244,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
                           : "border-brand-green-border/60 bg-brand-green-soft/60"
                       }`}
                     >
-                      <span class="rounded-full bg-brand-yellow px-2.5 py-0.5 text-[11px] font-bold text-ink tabular-nums">
+                      <span class={badgeVariants({ variant: "yellow", className: "text-[11px] tabular-nums" })}>
                         {soldLabel}
                       </span>
                       <span class="font-mono text-[11px] font-medium text-ink-muted">
@@ -248,7 +258,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
                           {product.category.replace(/-/g, " ")}
                         </span>
                         {product.isPackage && (
-                          <span class="rounded bg-brand-yellow-tint px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                          <span class={badgeVariants({ variant: "secondary", className: "px-2 text-[11px]" })}>
                             Paket Usaha
                           </span>
                         )}
@@ -268,8 +278,10 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
                         {formatIdr(product.basePrice)}
                       </p>
                       {hasWholesale && (
-                        <p class="mt-0.5 inline-flex rounded bg-brand-green-soft px-2 py-0.5 text-xs font-semibold text-brand-green tabular-nums">
-                          Grosir mulai {formatIdr(lowest)}
+                        <p class="mt-1">
+                          <span class={badgeVariants({ variant: "greenSoft", className: "rounded-md border-transparent px-2 text-xs tabular-nums" })}>
+                            Grosir mulai {formatIdr(lowest)}
+                          </span>
                         </p>
                       )}
                       <div class="mt-2 flex items-center justify-between text-xs text-ink-muted tabular-nums">
@@ -288,7 +300,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
 
                     <a
                       href={href}
-                      class="block w-full rounded-lg bg-brand-green px-3 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark"
+                      class={buttonVariants({ variant: "default", size: "default", className: "w-full" })}
                     >
                       Lihat Detail
                     </a>
@@ -305,9 +317,12 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
         aria-label="Informasi diskon dan promo Lamonte"
         class="grid gap-4 pt-4 md:grid-cols-3"
       >
-        <div class="flex flex-col justify-between gap-4 rounded-xl border border-brand-yellow-border bg-brand-yellow-soft p-5">
+        <div
+          data-slot="card"
+          class="flex flex-col justify-between gap-4 rounded-xl border border-brand-yellow-border bg-brand-yellow-soft p-5 shadow-xs"
+        >
           <div class="space-y-1.5">
-            <span class="inline-block rounded-full bg-brand-yellow px-2.5 py-0.5 text-[11px] font-bold text-ink">
+            <span class={badgeVariants({ variant: "yellow", className: "text-[11px]" })}>
               Voucher Potongan Langsung
             </span>
             <h3 class="text-base font-bold text-ink">
@@ -323,9 +338,12 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
           </div>
         </div>
 
-        <div class="flex flex-col justify-between gap-4 rounded-xl border border-brand-green-border bg-brand-green-soft p-5">
+        <div
+          data-slot="card"
+          class="flex flex-col justify-between gap-4 rounded-xl border border-brand-green-border bg-brand-green-soft p-5 shadow-xs"
+        >
           <div class="space-y-1.5">
-            <span class="inline-block rounded-full bg-brand-green px-2.5 py-0.5 text-[11px] font-bold text-white">
+            <span class={badgeVariants({ variant: "default", className: "text-[11px]" })}>
               Diskon Persentase
             </span>
             <h3 class="text-base font-bold text-ink">
@@ -341,9 +359,12 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
           </div>
         </div>
 
-        <div class="flex flex-col justify-between gap-4 rounded-xl border border-neutral-200 bg-white p-5">
+        <div
+          data-slot="card"
+          class="flex flex-col justify-between gap-4 rounded-xl border border-neutral-200 bg-card p-5 shadow-xs"
+        >
           <div class="space-y-1.5">
-            <span class="inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-bold text-ink">
+            <span class={badgeVariants({ variant: "muted", className: "text-[11px]" })}>
               Harga Grosir Otomatis
             </span>
             <h3 class="text-base font-bold text-ink">
@@ -357,7 +378,7 @@ const heroLowestPrice = heroProduct ? getLowestUnitPrice(heroProduct) : 0;
           <div>
             <a
               href="/products"
-              class="inline-flex items-center text-xs font-bold text-brand-green hover:underline"
+              class={buttonVariants({ variant: "link", size: "sm", className: "h-auto px-0 text-xs font-bold" })}
             >
               Cek Daftar Harga Grosir
             </a>

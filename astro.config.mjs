@@ -10,6 +10,9 @@ export default defineConfig({
   adapter: vercel({
     maxDuration: 30,
   }),
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

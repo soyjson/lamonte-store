@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import LoginForm from "./LoginForm";
-import { $toasts, clearToasts } from "../stores/toast";
+import { clearToasts, toast } from "../stores/toast";
 
 describe("LoginForm", () => {
   beforeEach(() => {
@@ -20,21 +20,22 @@ describe("LoginForm", () => {
     const passwordInput = screen.getByLabelText("Kata sandi") as HTMLInputElement;
     const checkbox = screen.getByRole("checkbox", {
       name: "Lihat kata sandi",
-    }) as HTMLInputElement;
+    });
 
     expect(passwordInput.type).toBe("password");
-    expect(checkbox.checked).toBe(false);
+    expect(checkbox).not.toBeChecked();
 
     fireEvent.click(checkbox);
     expect(passwordInput.type).toBe("text");
-    expect(checkbox.checked).toBe(true);
+    expect(checkbox).toBeChecked();
 
     fireEvent.click(checkbox);
     expect(passwordInput.type).toBe("password");
-    expect(checkbox.checked).toBe(false);
+    expect(checkbox).not.toBeChecked();
   });
 
   it("mengarahkan tombol Lanjutkan dengan Google ke BFF OAuth dan menampilkan toast saat oauthError ada", () => {
+    const errorSpy = vi.spyOn(toast, "error");
     render(<LoginForm redirectTo="/orders" oauthError="not_configured" />);
 
     const googleLink = screen.getByRole("link", {
@@ -45,9 +46,7 @@ describe("LoginForm", () => {
       "/api/auth/google?redirect=%2Forders",
     );
 
-    const toasts = $toasts.get();
-    expect(toasts).toHaveLength(1);
-    expect(toasts[0].variant).toBe("error");
-    expect(toasts[0].message).toContain("GOOGLE_CLIENT_ID");
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+    expect(errorSpy.mock.calls[0][0]).toContain("GOOGLE_CLIENT_ID");
   });
 });

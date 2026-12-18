@@ -16,6 +16,7 @@ import {
 } from "../../stores/cart";
 import { toast } from "../../stores/toast";
 import Alert from "../ui/Alert";
+import { Button } from "../ui/button";
 import { StatusBadge } from "../ui/StatusBadge";
 import PriceTierTable from "./PriceTierTable";
 
@@ -30,6 +31,7 @@ export default function ProductDetailPanel({
   const initialQty = purchasable ? Math.max(1, product.minOrderQty) : 0;
 
   const [quantity, setQuantity] = useState<number>(initialQty);
+  const [justAdded, setJustAdded] = useState(false);
 
   const cartHydrated = useStore($cartHydrated);
   const cartItems = useStore($cartItems);
@@ -58,13 +60,7 @@ export default function ProductDetailPanel({
       toast.error(result.error, { title: "Gagal menambah ke keranjang" });
       return;
     }
-    toast.success(
-      `${quantity} unit "${product.name}" ditambahkan ke keranjang (total: ${result.item.quantity}).`,
-      {
-        title: "Masuk keranjang",
-        link: { href: "/cart", label: "Lihat Keranjang & Checkout" },
-      },
-    );
+    setJustAdded(true);
   }
 
   return (
@@ -186,14 +182,23 @@ export default function ProductDetailPanel({
             </p>
           ) : null}
 
-          <button
-            type="button"
-            disabled={!purchasable}
-            onClick={handleAddToCart}
-            className="w-full rounded-xl bg-brand-green px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Tambah ke Keranjang
-          </button>
+          <div className="space-y-2.5">
+            <Button
+              type="button"
+              size="lg"
+              disabled={!purchasable}
+              onClick={handleAddToCart}
+              className="w-full"
+            >
+              Tambah ke Keranjang
+            </Button>
+
+            {justAdded ? (
+              <Button asChild variant="outline" size="lg" className="w-full">
+                <a href="/cart">Lihat Keranjang</a>
+              </Button>
+            ) : null}
+          </div>
 
           <p className="text-xs text-neutral-500">
             Harga final dan potongan voucher dihitung oleh server saat checkout.

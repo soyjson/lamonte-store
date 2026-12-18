@@ -42,24 +42,37 @@ lamonte-frontend-pretest/
 │   │   │   ├── ProductDetailPanel.tsx # Panel detail produk, stepper qty, & tambah keranjang
 │   │   │   └── ProductDetailPanel.test.tsx # Unit test komponen ProductDetailPanel
 │   │   ├── ui/
-│   │   │   ├── Alert.tsx              # Banner feedback (error, warning, success, info)
-│   │   │   ├── ConfirmDialog.tsx      # Modal dialog konfirmasi aksesibel (Esc, backdrop, scroll lock)
+│   │   │   ├── Alert.tsx              # Banner feedback berbasis cva (AlertTitle, AlertDescription)
+│   │   │   ├── ConfirmDialog.tsx      # Modal dialog konfirmasi berbasis shadcn/ui Dialog + Button
 │   │   │   ├── ConfirmDialog.test.tsx # Unit test komponen ConfirmDialog
 │   │   │   ├── Pagination.tsx         # Navigasi halaman aksesibel
 │   │   │   ├── StatusBadge.tsx        # Badge status umum & OrderStatusBadge
-│   │   │   └── Toaster.tsx            # Kontainer notifikasi toast global lintas islands
-│   │   ├── AuthStatus.astro           # Status sesi desktop/tablet (UserMenuPopover) & tombol Masuk
-│   │   ├── CartBadge.tsx              # Badge jumlah keranjang hydration-safe di navbar
-│   │   ├── LoginForm.tsx              # Form login (RHF + Zod, checkbox lihat sandi, Google OAuth)
+│   │   │   ├── Toaster.tsx            # Wrapper global SonnerToaster untuk Layout.astro
+│   │   │   ├── badge.tsx              # Primitif shadcn/ui Badge (varian tema Lamonte)
+│   │   │   ├── button.tsx             # Primitif shadcn/ui Button (cva + Radix Slot)
+│   │   │   ├── card.tsx               # Primitif shadcn/ui Card
+│   │   │   ├── checkbox.tsx           # Primitif shadcn/ui Checkbox (Radix)
+│   │   │   ├── dialog.tsx             # Primitif shadcn/ui Dialog (Radix)
+│   │   │   ├── input.tsx              # Primitif shadcn/ui Input
+│   │   │   ├── label.tsx              # Primitif shadcn/ui Label (Radix)
+│   │   │   ├── popover.tsx            # Primitif shadcn/ui Popover (Radix)
+│   │   │   ├── separator.tsx          # Primitif shadcn/ui Separator (Radix)
+│   │   │   ├── sonner.tsx             # Primitif shadcn/ui Sonner (top-right, slide kanan)
+│   │   │   ├── table.tsx              # Primitif shadcn/ui Table
+│   │   │   ├── tabs.tsx               # Primitif shadcn/ui Tabs (Radix)
+│   │   │   └── textarea.tsx           # Primitif shadcn/ui Textarea
+│   │   ├── AuthStatus.astro           # Status sesi (UserMenuPopover) & tombol Masuk (shadcn/ui Button)
+│   │   ├── CartIconButton.tsx         # Tombol ikon keranjang + badge jumlah hydration-safe (md+)
+│   │   ├── LoginForm.tsx              # Form login React (RHF + Zod, checkbox sandi, Google OAuth)
 │   │   ├── LoginForm.test.tsx         # Unit test komponen LoginForm
-│   │   ├── MobileNavMenu.tsx          # Menu hamburger full-screen seluler via portal (100dvh)
-│   │   ├── MobileNavMenu.test.tsx     # Unit test komponen MobileNavMenu
+│   │   ├── MobileDockNav.tsx          # Bottom dock seluler (4 menu + panel Akun di antara header & dock)
+│   │   ├── MobileDockNav.test.tsx     # Unit test komponen MobileDockNav (3 test)
 │   │   ├── PromoCodeButton.tsx        # Tombol salin kode voucher dengan notifikasi toast
 │   │   ├── Providers.tsx              # QueryClientProvider wrapper untuk React islands
-│   │   ├── UserMenuPopover.tsx        # Trigger nama user + hamburger & popover menu akun (md+)
+│   │   ├── UserMenuPopover.tsx        # Trigger nama user + hamburger & popover menu akun (shadcn/ui Popover)
 │   │   └── UserMenuPopover.test.tsx   # Unit test komponen UserMenuPopover
 │   ├── layouts/
-│   │   └── Layout.astro               # Shell HTML utama, promo bar, navbar responsif, Toaster, & footer
+│   │   └── Layout.astro               # Shell HTML utama, promo bar puncak, scroll header, MobileDockNav, Toaster, & footer
 │   ├── lib/
 │   │   ├── admin-query.ts             # TanStack Query options & mutasi admin (stok, harga, produk, laporan)
 │   │   ├── admin-schemas.ts           # Skema Zod v4 penyesuaian stok, tambah produk, harga, & filter laporan
@@ -87,7 +100,8 @@ lamonte-frontend-pretest/
 │   │   ├── query-client.ts            # Factory/singleton QueryClient TanStack Query
 │   │   ├── redirect.ts                # Sanitasi parameter ?redirect= (anti open-redirect)
 │   │   ├── redirect.test.ts           # Unit test Vitest untuk safeRedirect
-│   │   └── session.ts                 # Manajemen cookie sesi httpOnly (lamonte_session)
+│   │   ├── session.ts                 # Manajemen cookie sesi httpOnly (lamonte_session)
+│   │   └── utils.ts                   # Helper cn() (clsx + tailwind-merge) untuk shadcn/ui
 │   ├── pages/
 │   │   ├── admin/
 │   │   │   └── index.astro            # Halaman SSR Panel Admin (/admin, requireUser(["admin"]))
@@ -106,17 +120,17 @@ lamonte-frontend-pretest/
 │   │   │   ├── index.astro            # Halaman SSR katalog produk (/products)
 │   │   │   └── [slug].astro           # Halaman SSR detail produk (/products/[slug])
 │   │   ├── cart.astro                 # Halaman keranjang & checkout (/cart)
-│   │   ├── index.astro                # Halaman beranda SSR (Hero Banner, carousel terlaris, & promo)
-│   │   └── login.astro                # Halaman login SSR + guard sudah login + penanganan oauth_error
+│   │   ├── index.astro                # Halaman beranda SSR (Hero Banner, grid vertikal terlaris, & promo shadcn/ui)
+│   │   └── login.astro                # Halaman login SSR (shadcn/ui Card/Form + guard login + oauth_error)
 │   ├── stores/
 │   │   ├── cart.ts                    # Store keranjang Nanostores + persistensi localStorage v1
 │   │   ├── cart.test.ts               # Unit test jsdom untuk cart store
 │   │   ├── toast.ts                   # Store notifikasi toast global Nanostores (auto-dismiss & queue)
 │   │   └── toast.test.ts              # Unit test Vitest untuk toast store
 │   ├── styles/
-│   │   └── global.css                 # Entry Tailwind CSS v4, @theme Lamonte, & utility no-scrollbar
+│   │   └── global.css                 # Tailwind CSS v4, CSS variables shadcn/ui tema Lamonte, & animasi Sonner responsif
 │   ├── test/
-│   │   └── setup.ts                   # Setup global Vitest (@testing-library/jest-dom)
+│   │   └── setup.ts                   # Setup global Vitest (@testing-library/jest-dom + polyfill ResizeObserver)
 │   ├── types/
 │   │   ├── api.ts                     # Kontrak tipe REST & WebSocket backend Hono Lamonte
 │   │   └── bff.ts                     # Kontrak respons BFF (tanpa ekspos token)
@@ -127,6 +141,7 @@ lamonte-frontend-pretest/
 ├── README.md                          # Dokumentasi utama proyek & panduan deploy Vercel
 ├── astro.config.mjs                   # Konfigurasi Astro SSR, adapter @astrojs/vercel (maxDuration 30), React, Tailwind, proxy /ws dev
 ├── bun.lock                           # Lockfile resmi Bun
+├── components.json                    # Konfigurasi shadcn/ui (new-york, Tailwind v4, alias @/*)
 ├── laporan.md                         # Ringkasan progres & checkpoint pengembangan
 ├── package.json                       # Manifest paket, skrip, & engines.node (24.x)
 ├── skills-lock.json                   # Lockfile project-scoped skills

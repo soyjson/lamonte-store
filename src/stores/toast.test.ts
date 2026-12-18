@@ -1,41 +1,46 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { $toasts, clearToasts, dismissToast, toast } from "./toast";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { toast as sonnerToast } from "sonner";
+import { clearToasts, dismissToast, toast } from "./toast";
 
-describe("toast nanostore", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    clearToasts();
-  });
-
+describe("toast wrapper (shadcn/ui sonner)", () => {
   afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("meneruskan toast.success dengan title, description, duration, dan action link ke sonner", () => {
+    const spy = vi.spyOn(sonnerToast, "success").mockReturnValue("toast-1");
+
+    const id = toast.success("Berhasil disimpan", {
+      title: "Tersimpan",
+      durationMs: 3000,
+      link: { href: "/cart", label: "Lihat Keranjang" },
+    });
+
+    expect(id).toBe("toast-1");
+    expect(spy).toHaveBeenCalledTimes(1);
+    const [title, opts] = spy.mock.calls[0];
+    expect(title).toBe("Tersimpan");
+    expect(opts).toMatchObject({
+      description: "Berhasil disimpan",
+      duration: 3000,
+    });
+    expect(opts?.action).toBeDefined();
+  });
+
+  it("meneruskan pesan langsung tanpa title, duration Infinity saat 0, serta dismiss/clear", () => {
+    const infoSpy = vi.spyOn(sonnerToast, "info").mockReturnValue("toast-2");
+    const dismissSpy = vi.spyOn(sonnerToast, "dismiss").mockImplementation(() => "toast-2");
+
+    toast.info("Info penting", { durationMs: 0 });
+    expect(infoSpy).toHaveBeenCalledWith("Info penting", {
+      duration: Infinity,
+      action: undefined,
+    });
+
+    dismissToast("toast-2");
+    expect(dismissSpy).toHaveBeenCalledWith("toast-2");
+
     clearToasts();
-    vi.useRealTimers();
-  });
-
-  it("menambahkan toast dan otomatis menghapus setelah durasi habis", () => {
-    toast.success("Berhasil disimpan", { durationMs: 3000 });
-    expect($toasts.get()).toHaveLength(1);
-    expect($toasts.get()[0].variant).toBe("success");
-
-    vi.advanceTimersByTime(2999);
-    expect($toasts.get()).toHaveLength(1);
-
-    vi.advanceTimersByTime(1);
-    expect($toasts.get()).toHaveLength(0);
-  });
-
-  it("mendukung dismiss manual dan membatasi antrean maksimal 5 toast", () => {
-    const firstId = toast.info("Pesan 1", { durationMs: 0 });
-    for (let i = 2; i <= 6; i += 1) {
-      toast.info(`Pesan ${i}`, { durationMs: 0 });
-    }
-
-    // Pesan 1 otomatis tergeser saat toast ke-6 masuk
-    expect($toasts.get()).toHaveLength(5);
-    expect($toasts.get().some((t) => t.id === firstId)).toBe(false);
-
-    const activeId = $toasts.get()[0].id;
-    dismissToast(activeId);
-    expect($toasts.get()).toHaveLength(4);
+    expect(dismissSpy).toHaveBeenLastCalledWith();
   });
 });

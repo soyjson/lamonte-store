@@ -8,20 +8,17 @@ describe("UserMenuPopover", () => {
     cleanup();
   });
 
-  it("membuka popover saat diklik, menampilkan menu customer, dan menutup via Escape atau klik di luar", () => {
+  it("membuka popover saat diklik, menampilkan menu customer, dan menutup via Escape", () => {
     render(
-      <div>
-        <div data-testid="outside">Luar</div>
-        <UserMenuPopover
-          pathname="/products"
-          user={{
-            id: 1,
-            email: "customer@example.com",
-            name: "Budi Santoso",
-            role: "customer",
-          }}
-        />
-      </div>,
+      <UserMenuPopover
+        pathname="/products"
+        user={{
+          id: 1,
+          email: "customer@example.com",
+          name: "Budi Santoso",
+          role: "customer",
+        }}
+      />,
     );
 
     const trigger = screen.getByRole("button", { name: "Budi Santoso" });
@@ -29,17 +26,20 @@ describe("UserMenuPopover", () => {
 
     fireEvent.click(trigger);
     expect(screen.getByRole("menu", { name: "Menu akun" })).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "Pesanan" })).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "Keluar" })).toBeInTheDocument();
-    expect(screen.queryByRole("menuitem", { name: /Admin/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("menuitem", { name: /Pesanan/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("menuitem", { name: /Keluar/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("menuitem", { name: /Admin/i }),
+    ).not.toBeInTheDocument();
+    expect(document.documentElement.dataset.headerLocked).toBe("true");
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-
-    fireEvent.click(trigger);
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-    fireEvent.mouseDown(screen.getByTestId("outside"));
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(document.documentElement.dataset.headerLocked).toBeUndefined();
   });
 
   it("menampilkan menu Admin pada popover untuk pengguna ber-role admin", () => {

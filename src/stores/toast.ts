@@ -1,4 +1,4 @@
-import { atom } from "nanostores";
+import { toast as sonnerToast } from "sonner";
 
 export type ToastVariant = "success" | "error" | "warning" | "info";
 
@@ -7,22 +7,12 @@ export interface ToastLink {
   label: string;
 }
 
-export interface ToastItem {
-  id: string;
-  variant: ToastVariant;
-  title?: string;
-  message: string;
-  link?: ToastLink;
-  durationMs: number;
-}
-
 export interface ShowToastOptions {
   title?: string;
   link?: ToastLink;
   durationMs?: number;
 }
 
-const MAX_TOASTS = 5;
 const DEFAULT_DURATION_MS: Record<ToastVariant, number> = {
   success: 4500,
   info: 4000,
@@ -30,64 +20,45 @@ const DEFAULT_DURATION_MS: Record<ToastVariant, number> = {
   error: 6000,
 };
 
-let seq = 0;
-const timers = new Map<string, ReturnType<typeof setTimeout>>();
-
-export const $toasts = atom<ToastItem[]>([]);
-
-function clearTimer(id: string) {
-  const existing = timers.get(id);
-  if (existing !== undefined) {
-    clearTimeout(existing);
-    timers.delete(id);
-  }
-}
-
-export function dismissToast(id: string): void {
-  clearTimer(id);
-  $toasts.set($toasts.get().filter((t) => t.id !== id));
+export function dismissToast(id?: string | number): void {
+  sonnerToast.dismiss(id);
 }
 
 export function clearToasts(): void {
-  for (const id of timers.keys()) {
-    clearTimer(id);
-  }
-  $toasts.set([]);
+  sonnerToast.dismiss();
 }
 
 export function showToast(
   variant: ToastVariant,
   message: string,
   options: ShowToastOptions = {},
-): string {
-  const id = `toast-${Date.now()}-${++seq}`;
+): string | number {
   const durationMs = options.durationMs ?? DEFAULT_DURATION_MS[variant];
+  const duration = durationMs === 0 ? Infinity : durationMs;
 
-  const nextItem: ToastItem = {
-    id,
-    variant,
-    title: options.title,
-    message,
-    link: options.link,
-    durationMs,
-  };
+  const action = options.link
+    ? {
+        label: options.link.label,
+        onClick: () => {
+          if (typeof window !== "undefined") {
+            window.location.assign(options.link!.href);
+          }
+        },
+      }
+    : undefined;
 
-  const current = $toasts.get();
-  const next = [...current, nextItem];
-  if (next.length > MAX_TOASTS) {
-    const dropped = next.splice(0, next.length - MAX_TOASTS);
-    for (const item of dropped) {
-      clearTimer(item.id);
-    }
-  }
-  $toasts.set(next);
-
-  if (durationMs > 0) {
-    const timer = setTimeout(() => dismissToast(id), durationMs);
-    timers.set(id, timer);
+  if (options.title) {
+    return sonnerToast[variant](options.title, {
+      description: message,
+      duration,
+      action,
+    });
   }
 
-  return id;
+  return sonnerToast[variant](message, {
+    duration,
+    action,
+  });
 }
 
 export const toast = {

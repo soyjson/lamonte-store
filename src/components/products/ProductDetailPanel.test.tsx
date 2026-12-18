@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import ProductDetailPanel from "./ProductDetailPanel";
-import Toaster from "../ui/Toaster";
 import { $cartItems, __resetCartForTest } from "../../stores/cart";
-import { clearToasts } from "../../stores/toast";
+import { clearToasts, toast } from "../../stores/toast";
 import type { Product } from "../../types/api";
 
 const baseProduct: Product = {
@@ -37,17 +36,16 @@ describe("ProductDetailPanel", () => {
     cleanup();
   });
 
-  it("memulai qty dari minOrderQty, memperbarui highlight tier, dan menambah ke keranjang", () => {
-    render(
-      <>
-        <ProductDetailPanel product={baseProduct} />
-        <Toaster />
-      </>,
-    );
+  it("memulai qty dari minOrderQty, memperbarui highlight tier, dan memunculkan tombol Lihat Keranjang tanpa toast", () => {
+    const successToastSpy = vi.spyOn(toast, "success");
+    render(<ProductDetailPanel product={baseProduct} />);
 
     const qtyInput = screen.getByLabelText(/^Jumlah/i) as HTMLInputElement;
     expect(qtyInput.value).toBe("3");
     expect(screen.getByText("Rp 150.000")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Lihat Keranjang" }),
+    ).not.toBeInTheDocument();
 
     // Ubah qty menjadi 10 agar masuk tier Rp 40.000
     fireEvent.change(qtyInput, { target: { value: "10" } });
@@ -65,7 +63,10 @@ describe("ProductDetailPanel", () => {
 
     expect($cartItems.get()).toHaveLength(1);
     expect($cartItems.get()[0].quantity).toBe(10);
-    expect(screen.getByText(/ditambahkan ke keranjang/i)).toBeInTheDocument();
+    expect(successToastSpy).not.toHaveBeenCalled();
+
+    const viewCartLink = screen.getByRole("link", { name: "Lihat Keranjang" });
+    expect(viewCartLink).toHaveAttribute("href", "/cart");
   });
 
   it("menonaktifkan tombol beli jika stok kurang dari minOrderQty", () => {
