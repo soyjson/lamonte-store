@@ -1,6 +1,6 @@
 # Lamonte Frontend Pretest
 
-Aplikasi web e-commerce **Lamonte** yang dibangun dengan **Astro 7 SSR** (Node standalone), **React 19 islands**, **Tailwind CSS v4**, dan arsitektur **BFF (Backend-for-Frontend)** menuju API backend Hono (`lamonte-backend-pretest`).
+Aplikasi web e-commerce **Lamonte** yang dibangun dengan **Astro 7 SSR** (`@astrojs/vercel`), **React 19 islands**, **Tailwind CSS v4**, dan arsitektur **BFF (Backend-for-Frontend)** menuju API backend Hono (`lamonte-backend-pretest`).
 
 ---
 
@@ -23,12 +23,12 @@ Aplikasi web e-commerce **Lamonte** yang dibangun dengan **Astro 7 SSR** (Node s
 
 | Kategori | Teknologi |
 | :--- | :--- |
-| **Framework & SSR** | Astro `7.5` (`output: "server"`, `@astrojs/node` standalone) |
+| **Framework & SSR** | Astro `7.5` (`output: "server"`, `@astrojs/vercel` v12) |
 | **UI Islands** | React `19.3`, Tailwind CSS `v4` (`@tailwindcss/vite`) |
 | **Server & Client State** | TanStack Query `v5`, Nanostores (`@nanostores/react`) |
 | **Form & Validasi** | React Hook Form `v7`, `@hookform/resolvers`, Zod `v4` |
 | **Pengujian** | Vitest `v5`, Testing Library (`@testing-library/react`, `jest-dom`), `jsdom` |
-| **Runtime & Package Manager** | Bun (`bun.lock`), Node.js `>=22.23.4`, TypeScript `7` |
+| **Runtime & Package Manager** | Bun (`bun.lock`), Node.js `24.x` (`>=22.23.4`), TypeScript `7` |
 
 ---
 
@@ -72,6 +72,7 @@ Aplikasi web e-commerce **Lamonte** yang dibangun dengan **Astro 7 SSR** (Node s
 | `GOOGLE_CLIENT_ID` | Opsional* | — | OAuth 2.0 Client ID dari Google Cloud Console (harus sama dengan `GOOGLE_CLIENT_ID` di backend). |
 | `GOOGLE_CLIENT_SECRET` | Opsional* | — | OAuth 2.0 Client Secret dari Google Cloud Console. |
 | `GOOGLE_REDIRECT_URI` | Opsional | `<origin>/api/auth/google/callback` | Override callback URL OAuth bila diperlukan di balik reverse proxy. |
+| `PUBLIC_WS_URL` | Opsional | Same-origin (`ws(s)://<host>`) | Base URL WebSocket backend untuk produksi di Vercel (mis. `wss://api.domain-kamu.com`), karena Vercel Serverless tidak memproksi WebSocket. |
 
 *\*Wajib diisi hanya jika ingin mengaktifkan tombol **Lanjutkan dengan Google**.*
 
@@ -82,6 +83,7 @@ API_URL=http://localhost:3001
 GOOGLE_CLIENT_ID=<your-google-client-id>.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=<your-google-client-secret>
 # GOOGLE_REDIRECT_URI=http://localhost:4321/api/auth/google/callback
+# PUBLIC_WS_URL=wss://api.domain-kamu.com
 ```
 
 Untuk mengaktifkan Google OAuth secara lokal, daftarkan `http://localhost:4321/api/auth/google/callback` pada **Authorized redirect URIs** di Google Cloud Console dan pastikan `GOOGLE_CLIENT_ID` yang sama juga dikonfigurasi di backend.
@@ -93,7 +95,7 @@ Untuk mengaktifkan Google OAuth secara lokal, daftarkan `http://localhost:4321/a
 | Perintah | Kegunaan |
 | :--- | :--- |
 | `bun run dev` | Menjalankan dev server Astro di `http://localhost:4321` (dengan proxy `/ws` ke `API_URL`). |
-| `bun run build` | Membangun bundle produksi SSR Node standalone ke direktori `./dist/`. |
+| `bun run build` | Membangun bundle produksi Astro SSR untuk Vercel ke `.vercel/output/`. |
 | `bun run preview` | Menjalankan preview hasil build produksi secara lokal. |
 | `bun run test -- --run` | Menjalankan seluruh unit & component test Vitest (sekali jalan). |
 | `bun run test` | Menjalankan Vitest dalam mode watch. |
@@ -143,12 +145,27 @@ lamonte-frontend-pretest/
 │   ├── PROJECT-STRUCTURE.md # Peta arsitektur & daftar file lengkap
 │   ├── DESIGN-SYSTEM.md     # Panduan token visual kuning-hijau Lamonte
 │   └── plans/               # Dokumen rencana teknis
-└── astro.config.mjs        # Konfigurasi Astro SSR, Node adapter, Tailwind, & proxy /ws
+├── vercel.json             # Konfigurasi deployment Vercel (Bun, Astro, & security headers)
+└── astro.config.mjs        # Konfigurasi Astro SSR, adapter Vercel, React, Tailwind, & proxy /ws dev
 ```
 
 Lihat dokumentasi lengkap pada:
 - [docs/PROJECT-STRUCTURE.md](docs/PROJECT-STRUCTURE.md) — Peta direktori lengkap dan batasan tanggung jawab modul.
 - [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) — Token warna, tipografi, dan pola komponen UI Lamonte.
+
+---
+
+## Deploy ke Vercel
+
+Proyek ini sudah dikonfigurasi untuk deployment langsung ke **Vercel** menggunakan adapter `@astrojs/vercel` (`maxDuration: 30`) dan `vercel.json` (`bun install --frozen-lockfile` + `bun run build`).
+
+1. **Import repositori di Vercel Dashboard** (framework otomatis terdeteksi sebagai **Astro**, Node.js Version `24.x`).
+2. **Atur Environment Variables** di **Settings → Environment Variables**:
+   - `API_URL`: URL publik backend Hono (contoh: `https://api.domain-kamu.com`).
+   - `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` *(opsional, untuk Google OAuth)*.
+   - `GOOGLE_REDIRECT_URI` *(opsional)*: contoh `https://domain-vercel-kamu.vercel.app/api/auth/google/callback` — pastikan URL ini juga didaftarkan di **Authorized redirect URIs** Google Cloud Console.
+   - `PUBLIC_WS_URL` *(untuk fitur Live Chat di produksi)*: URL WebSocket publik backend (contoh: `wss://api.domain-kamu.com`), karena Vercel Serverless Functions tidak mendukung proxy WebSocket.
+3. **Deploy** — Vercel akan membangun output ke `.vercel/output/` otomatis.
 
 ---
 

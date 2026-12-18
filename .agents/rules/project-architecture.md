@@ -1,7 +1,7 @@
 # Arsitektur & Standar Teknis — Lamonte Frontend Pretest
 
-- **Stack Utama:** Astro 7 (`output: "server"`, `@astrojs/node` standalone), React 19 (`@astrojs/react`), Tailwind CSS v4 (`@tailwindcss/vite`), `@tanstack/react-query` v5, `nanostores`, `react-hook-form` + `zod` v4, Vitest + Testing Library + jsdom.
-- **Runtime & Package Manager:** Bun (`bun.lock`) & Node `>=22.23.4`. Gunakan `bun` secara konsisten; hindari mencampur lockfile package manager lain.
+- **Stack Utama:** Astro 7 (`output: "server"`, `@astrojs/vercel`), React 19 (`@astrojs/react`), Tailwind CSS v4 (`@tailwindcss/vite`), `@tanstack/react-query` v5, `nanostores`, `react-hook-form` + `zod` v4, Vitest + Testing Library + jsdom.
+- **Runtime & Package Manager:** Bun (`bun.lock`) & Node `24.x` (`>=22.23.4`). Gunakan `bun` secara konsisten; hindari mencampur lockfile package manager lain.
 - **Pemisahan Lapisan Modul:**
   - `src/pages/`: Thin SSR orchestrator (`.astro`) dan endpoint BFF (`/api/auth/*`, `/api/[...path]`); delegasikan utilitas ke `src/lib/` dan UI interaktif ke `src/components/`.
   - `src/layouts/`: Layout halaman dan shell navigasi (`Layout.astro`).

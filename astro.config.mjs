@@ -2,18 +2,20 @@
 import { defineConfig } from "astro/config";
 
 import react from "@astrojs/react";
-import node from "@astrojs/node";
+import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   output: "server",
-  adapter: node({ mode: "standalone" }),
+  adapter: vercel({
+    maxDuration: 30,
+  }),
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
     server: {
       proxy: {
-        // Hanya WebSocket. /api sengaja TIDAK diproksi: ditangani endpoint Astro (BFF).
+        // Hanya WebSocket di dev lokal. /api sengaja TIDAK diproksi: ditangani endpoint Astro (BFF).
         "/ws": {
           target: process.env.API_URL ?? "http://localhost:3001",
           ws: true,

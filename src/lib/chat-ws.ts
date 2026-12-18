@@ -12,13 +12,27 @@ export const MAX_WS_RECONNECT_ATTEMPTS = 5;
 
 const VALID_ROLES = new Set<UserRole>(["customer", "reseller", "admin"]);
 
-/** Membentuk URL WebSocket same-origin (`ws:` / `wss:`) untuk room chat order. */
+/**
+ * Membentuk URL WebSocket untuk room chat order.
+ * Jika `PUBLIC_WS_URL` diset (mis. di produksi Vercel karena serverless tidak memproksi WS),
+ * gunakan host tersebut; selain itu fallback ke same-origin (`ws:` / `wss:`).
+ */
 export function buildOrderChatWsUrl(
   orderId: number,
   loc: Pick<Location, "protocol" | "host"> = window.location,
+  configuredBase: string | undefined = import.meta.env.PUBLIC_WS_URL,
 ): string {
+  const path = endpoints.orders.chatWsPath(orderId);
+  const rawBase = configuredBase?.trim();
+  if (rawBase) {
+    const normalized = rawBase
+      .replace(/^https:\/\//i, "wss://")
+      .replace(/^http:\/\//i, "ws://")
+      .replace(/\/+$/, "");
+    return `${normalized}${path}`;
+  }
   const protocol = loc.protocol === "https:" ? "wss:" : "ws:";
-  return `${protocol}//${loc.host}${endpoints.orders.chatWsPath(orderId)}`;
+  return `${protocol}//${loc.host}${path}`;
 }
 
 /** Validasi dan sanitasi pesan chat keluar (trim, 1–1000 karakter). */

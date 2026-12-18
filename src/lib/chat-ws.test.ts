@@ -29,13 +29,27 @@ const msg2: ChatMessage = {
 };
 
 describe("chat-ws utilities", () => {
-  it("membentuk URL WebSocket ws/wss sesuai protokol halaman", () => {
+  it("membentuk URL WebSocket ws/wss sesuai protokol halaman dan mendukung override PUBLIC_WS_URL", () => {
     expect(
-      buildOrderChatWsUrl(42, { protocol: "http:", host: "localhost:4321" }),
+      buildOrderChatWsUrl(42, { protocol: "http:", host: "localhost:4321" }, ""),
     ).toBe("ws://localhost:4321/ws/orders/42");
     expect(
-      buildOrderChatWsUrl(42, { protocol: "https:", host: "shop.lamonte.id" }),
+      buildOrderChatWsUrl(42, { protocol: "https:", host: "shop.lamonte.id" }, ""),
     ).toBe("wss://shop.lamonte.id/ws/orders/42");
+    expect(
+      buildOrderChatWsUrl(
+        42,
+        { protocol: "https:", host: "shop.lamonte.id" },
+        "https://api.lamonte.id/",
+      ),
+    ).toBe("wss://api.lamonte.id/ws/orders/42");
+    expect(
+      buildOrderChatWsUrl(
+        42,
+        { protocol: "http:", host: "localhost:4321" },
+        "wss://ws.lamonte.id",
+      ),
+    ).toBe("wss://ws.lamonte.id/ws/orders/42");
   });
 
   it("memvalidasi pesan keluar (trim, kosong, dan batas 1000 karakter)", () => {

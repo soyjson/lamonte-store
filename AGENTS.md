@@ -1,6 +1,6 @@
 # Lamonte Frontend Pretest — Aturan Proyek
 
-Aplikasi web e-commerce Lamonte berbasis Astro 7 SSR (Node standalone), React 19 islands, Tailwind CSS v4, dan arsitektur BFF ke backend Hono. Aturan Global berlaku penuh (jangan diduplikasi di sini).
+Aplikasi web e-commerce Lamonte berbasis Astro 7 SSR (`@astrojs/vercel`), React 19 islands, Tailwind CSS v4, dan arsitektur BFF ke backend Hono. Aturan Global berlaku penuh (jangan diduplikasi di sini).
 
 ## 1. Sumber Acuan & Prioritas Kebenaran
 - **Implementasi Aktual Menang:** Kode sumber di `src/`, kontrak API di `src/types/api.ts`, dan lockfile `bun.lock` adalah single source of truth.

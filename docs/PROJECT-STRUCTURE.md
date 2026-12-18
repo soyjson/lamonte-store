@@ -122,14 +122,16 @@ lamonte-frontend-pretest/
 │   │   └── bff.ts                     # Kontrak respons BFF (tanpa ekspos token)
 │   ├── env.d.ts                       # Deklarasi App.Locals (user, token)
 │   └── middleware.ts                  # Verifikasi sesi cookie via /api/auth/me untuk halaman non-/api/
-├── .env.example                       # Contoh konfigurasi API_URL, GOOGLE_CLIENT_ID, & GOOGLE_CLIENT_SECRET
+├── .env.example                       # Contoh konfigurasi API_URL, Google OAuth, & PUBLIC_WS_URL
 ├── AGENTS.md                          # Portal indeks aturan & perintah proyek (≤ 45 baris)
-├── astro.config.mjs                   # Konfigurasi Astro SSR, Node adapter, React, Tailwind, proxy /ws
+├── README.md                          # Dokumentasi utama proyek & panduan deploy Vercel
+├── astro.config.mjs                   # Konfigurasi Astro SSR, adapter @astrojs/vercel (maxDuration 30), React, Tailwind, proxy /ws dev
 ├── bun.lock                           # Lockfile resmi Bun
 ├── laporan.md                         # Ringkasan progres & checkpoint pengembangan
-├── package.json                       # Manifest paket & skrip
+├── package.json                       # Manifest paket, skrip, & engines.node (24.x)
 ├── skills-lock.json                   # Lockfile project-scoped skills
 ├── tsconfig.json                      # Konfigurasi TypeScript strict (Astro + React JSX + Bun)
+├── vercel.json                        # Konfigurasi deployment Vercel (Bun, Astro, & security headers)
 └── vitest.config.ts                   # Konfigurasi Vitest 5 (dir ./src, restoreMocks)
 ```
 
