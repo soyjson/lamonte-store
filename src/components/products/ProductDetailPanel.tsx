@@ -62,7 +62,7 @@ export default function ProductDetailPanel({
       `${quantity} unit "${product.name}" ditambahkan ke keranjang (total: ${result.item.quantity}).`,
       {
         title: "Masuk keranjang",
-        link: { href: "/cart", label: "Lihat Keranjang & Checkout →" },
+        link: { href: "/cart", label: "Lihat Keranjang & Checkout" },
       },
     );
   }

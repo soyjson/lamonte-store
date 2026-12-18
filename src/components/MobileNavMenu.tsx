@@ -78,6 +78,8 @@ export default function MobileNavMenu({ pathname, user }: MobileNavMenuProps) {
           <img
             src="/lamonte-logo.jpeg"
             alt="Lamonte"
+            width={350}
+            height={92}
             className="h-8 w-auto object-contain"
             draggable={false}
           />

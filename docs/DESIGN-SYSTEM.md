@@ -2,10 +2,22 @@
 
 > **Status:** AKTIF — Selaras dengan branding Lamonte (`public/lamonte-logo.jpeg`: hijau daun & kuning citrus) pada Tailwind CSS v4 `@theme` di `src/styles/global.css`.
 
-## 1. Arah Visual & Prinsip UI
+## 1. Arah Visual, Dial & Prinsip UI
+- **Design Read:** Storefront & web app e-commerce grosir pakaian anak (reseller B2B & pembeli retail) Lamonte dengan bahasa visual retail hangat berbasis hijau daun dan kuning citrus.
+- **Dial:** `ENERGY 2 / RHYTHM 2 / MOTION 1` (seimbang, komposisi bervariasi sesuai fungsi bagian, gerak fungsional pada hover/transisi saja dan berhenti saat `prefers-reduced-motion: reduce`).
+- **Filter Aktif:** Project & global skill `antislop` (`.agents/skills/antislop/SKILL.md`) digunakan sebagai filter kualitas UI/copy (seluruh aturan R-01 s.d. R-40 dan Delivery Gate).
 - **Framework Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) dengan `@theme` CSS-first di `src/styles/global.css`.
-- **Estetika:** Storefront e-commerce grosir & retail pakaian anak yang bersih, hangat, natural, dan mudah dipindai. Kartu putih (`bg-white`) dengan garis tipis `1px` di atas kanvas off-white (`#FAFBF9`), tanpa gradien neon atau dekorasi berlebihan.
-- **Tema & Mode:** Light mode (Single Theme Lock).
+- **Estetika:** Kartu putih (`bg-white`) dengan border tipis `1px` di atas kanvas off-white hangat (`#FAFBF9`), tanpa glow orb dekoratif atau gradien neon.
+- **Tema & Mode:** Light mode (Single Theme Lock, selaras kebutuhan keterbacaan katalog produk retail).
+
+### Alasan Keputusan Visual Utama (R-31)
+| Keputusan | Alasan 1 Baris |
+| :--- | :--- |
+| Palet `#15803d` + `#facc15` di atas `#fafbf9` | Diturunkan langsung dari logo resmi `public/lamonte-logo.jpeg` dengan kontras WCAG AA ≥ 4.5:1. |
+| Font `Plus Jakarta Sans` + `tabular-nums` | Ramah dibaca untuk retail keluarga Indonesia sambil menjaga kolom harga grosir IDR tetap sejajar. |
+| Hero 2 kolom (7:5) + carousel terlaris + 3 kartu promo | Menempatkan aksi belanja & produk #1 terlaris sebagai fokus utama, disusul produk terlaris geser-samping di mobile dan aksi salin kode voucher. |
+| Radius bertingkat (`2xl`/`xl`/`lg`/`full`) | Membedakan hirarki wadah besar, kartu/tombol utama, input/tab, dan label status tanpa semua serba pil. |
+| Elevation selektif (`shadow-xs`/`shadow-sm`) | Menandai kartu highlight hero & dialog tanpa membuat seluruh halaman mengambang. |
 
 ## 2. Color Tokens (`@theme` di `src/styles/global.css`)
 | Token | Nilai Hex | Penggunaan |
@@ -36,7 +48,7 @@
 ## 4. Layout, Spacing & Radius
 - **Container Lebar:** `mx-auto max-w-6xl px-4 sm:px-6` pada promo bar, header sticky, konten halaman, dan footer.
 - **Radius:** `rounded-2xl` (hero banner, kartu login), `rounded-xl` (kartu produk, panel form, tombol CTA utama), `rounded-lg` (input, tab, tombol sekunder), `rounded-full` (pill badge).
-- **Focus Ring:** Otomatis diterapkan di `@layer base` untuk `input`, `select`, `textarea` (`focus:border-brand-green focus:ring-2 focus:ring-brand-green/20`).
+- **Focus Ring & Affordances:** `@layer base` menetapkan `cursor: pointer` pada seluruh elemen interaktif aktif, `cursor: not-allowed` saat nonaktif, indikator `:focus-visible` hijau (`2px solid`), serta penonaktifan gerak pada `@media (prefers-reduced-motion: reduce)`.
 
 ## 5. Komponen Primitif & Pola Interaksi
 - **Header & Brand:** Top promo bar hijau + sticky header putih dengan logo gambar `/lamonte-logo.jpeg`, nav aktif (`bg-brand-green-soft text-brand-green`), dan `CartBadge` kuning.

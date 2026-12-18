@@ -63,7 +63,7 @@ export default function CreateProductForm() {
           title: "Produk ditambahkan",
           link: {
             href: `/products/${encodeURIComponent(res.data.slug)}`,
-            label: "Lihat halaman produk →",
+            label: "Lihat halaman produk",
           },
         },
       );

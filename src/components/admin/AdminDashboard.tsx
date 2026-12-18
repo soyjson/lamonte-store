@@ -71,7 +71,7 @@ function AdminDashboardInner({
           href="/orders"
           className="text-sm font-semibold text-brand-green hover:underline"
         >
-          Kelola Semua Pesanan →
+          Kelola Semua Pesanan
         </a>
       </div>
 

@@ -1,5 +1,12 @@
 {
   "skills": {
+    "antislop": {
+      "commit": "823aa67efe896817bc6699769dd778f0dea04059",
+      "computedHash": "b47c41988e6300366e5659d1b601c1885df26f31a6cfa705b29977617ce633cd",
+      "skillPath": "skills/antislop/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
     "astro": {
       "commit": "cb4839f3794189ebf35c55d3ba5d3876dff7acf0",
       "computedHash": "125dee2aaf517f986de72356842011af0b1641a13bf8c71f226dee2e41c38fe6",

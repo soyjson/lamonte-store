@@ -10,10 +10,10 @@ lamonte-frontend-pretest/
 │   ├── rules/
 │   │   ├── project-architecture.md    # Stack terkunci, lapisan modul, & invarian keamanan
 │   │   └── documentation-lifecycle.md # Aturan changelog, laporan, & sinkronisasi docs
-│   └── skills/                        # Project-scoped skills (astro, react, tanstack-query, vitest, rhf, zod-4)
+│   └── skills/                        # Project-scoped skills (antislop, astro, react, tanstack-query, vitest, rhf, zod-4)
 ├── .changelog/                        # Entri log perubahan per tugas
 ├── docs/
-│   ├── DESIGN-SYSTEM.md               # Token UI kuning-hijau Lamonte & baseline Tailwind CSS v4
+│   ├── DESIGN-SYSTEM.md               # Token UI Lamonte, Design Read, Dial, & alasan keputusan (R-31)
 │   ├── PROJECT-STRUCTURE.md           # Peta arsitektur & struktur direktori aktual
 │   └── plans/                         # Rencana kerja teknis (PLAN*.md)
 ├── public/

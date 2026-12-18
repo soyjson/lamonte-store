@@ -8,7 +8,7 @@ Aplikasi web e-commerce Lamonte berbasis Astro 7 SSR (`@astrojs/vercel`), React 
 - **Aturan Domain Spesifik (`.agents/rules/`):**
   - Arsitektur & Standar Teknis: `.agents/rules/project-architecture.md`
   - Siklus Dokumentasi: `.agents/rules/documentation-lifecycle.md`
-- **Project Skills (`.agents/skills/`):** `astro`, `vercel-react-best-practices`, `tanstack-query`, `vitest`, `react-hook-form`, `zod-4` (terkunci di `skills-lock.json`).
+- **Project Skills (`.agents/skills/`):** `antislop`, `astro`, `vercel-react-best-practices`, `tanstack-query`, `vitest`, `react-hook-form`, `zod-4` (terkunci di `skills-lock.json`). Untuk pekerjaan UI/copy, baca `docs/DESIGN-SYSTEM.md` lalu terapkan `antislop` sebagai filter.
 
 ## 2. Alur Pengerjaan & Gerbang Persetujuan
 - Kerjakan **hanya tugas/fase yang diminta eksplisit**. Plan mengikuti mode eksekusi pilihan pengguna; default 1 fase per iterasi.

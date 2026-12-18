@@ -1,11 +1,17 @@
 # Laporan Progres Pengembangan — Lamonte Frontend Pretest
 
 ## Ringkasan Status Proyek
-- **Status Saat Ini:** `COMPLETED ✅` (Approved 2026-12-18 00:53 WIB — Konfigurasi deployment Vercel `@astrojs/vercel` + `vercel.json`, `README.md`, & sanitasi `.env.example`)
+- **Status Saat Ini:** `COMPLETED ✅` (Approved 2026-12-18 14:25 WIB — Instalasi & penerapan skill `antislop` global + project, UI/aksesibilitas, & `docs/DESIGN-SYSTEM.md`)
 - **Plan Aktif:** [docs/plans/PLANECOMMERCEFEATURES.md](docs/plans/PLANECOMMERCEFEATURES.md) (`COMPLETED ✅` — seluruh Fase 0–4 selesai & disetujui)
 - **Tech Stack Terkunci:** Astro 7 (SSR `@astrojs/vercel`), React 19, Tailwind CSS v4, TanStack Query v5, Nanostores, React Hook Form + Zod v4, Vitest, Bun
 
 ## Log Checkpoint Terbaru
+
+### 2026-12-18 14:23 WIB — Instalasi & Penerapan Skill `antislop` (Global + Project) (`COMPLETED ✅` — Approved 2026-12-18 14:25 WIB)
+- **Ringkasan:** Instalasi `antislop` (`v4.1.1`) di global dan project (`.agents/skills/antislop/` + `skills-lock.json`) + penyempurnaan UI proyek: base `cursor: pointer`/`not-allowed`, `:focus-visible`, `prefers-reduced-motion`, dimensi `width`/`height` logo `350×92` (anti-CLS), pembersihan glow orb `blur-3xl`, eyebrow pill, panah CTA dekoratif, serta Design Read + Dial (`ENERGY 2 / RHYTHM 2 / MOTION 1`) di `docs/DESIGN-SYSTEM.md` & `AGENTS.md`.
+- **Verifikasi:** `bun run test -- --run` (`PASS` 43/43), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
+- **Tindakan Berikutnya:** Siap commit & push ke Vercel oleh Kenzo.
+- **Changelog:** [.changelog/2026-12-18_antislop-ui-refinement.md](.changelog/2026-12-18_antislop-ui-refinement.md)
 
 ### 2026-12-18 00:34 WIB — Konfigurasi Deployment Vercel (`@astrojs/vercel`) (`COMPLETED ✅` — Approved 2026-12-18 00:53 WIB)
 - **Ringkasan:** Migrasi adapter ke `@astrojs/vercel@12.0.2` (`maxDuration: 30`), `engines.node: "24.x"`, penambahan `vercel.json` (Bun + security headers), `.vercel/` di `.gitignore`, dukungan `PUBLIC_WS_URL` di `chat-ws.ts`, serta panduan deploy di `README.md`.
@@ -29,14 +35,10 @@
 - **Tindakan Berikutnya:** Siap commit manual oleh Kenzo sesuai rekomendasi `git commit`.
 - **Changelog:** [.changelog/2026-12-17_google-oauth-and-login-ux.md](.changelog/2026-12-17_google-oauth-and-login-ux.md) · [.changelog/2026-12-17_lamonte-branding-and-home-ui.md](.changelog/2026-12-17_lamonte-branding-and-home-ui.md)
 
-### 2026-12-17 15:45 WIB — Tombol Batalkan Pesanan + ConfirmDialog (`/orders/[id]`) (`COMPLETED ✅` — Approved 2026-12-17 23:17 WIB)
-- **Ringkasan:** Endpoint atomic `POST /api/orders/:id/cancel` di backend (`restoreOrderResources` untuk stok & voucher), komponen `ConfirmDialog.tsx` (+ 3 unit test), serta tombol **Batalkan Pesanan** dengan dialog konfirmasi, invalidasi cache, dan toast di `OrderDetailView.tsx`.
-- **Verifikasi:** Backend `tsc --noEmit` (`PASS`), Frontend `bun run test -- --run` (`PASS` 35/35), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
-- **Changelog:** [.changelog/2026-12-17_order-cancel-action.md](.changelog/2026-12-17_order-cancel-action.md)
-
 ## Arsip Checkpoint Terdahulu
 | Milestone / Fitur | Tanggal | Ringkasan | Changelog |
 | :--- | :---: | :--- | :--- |
+| Tombol Batalkan Pesanan + ConfirmDialog (`COMPLETED ✅`) | 2026-12-17 | Endpoint atomic `POST /api/orders/:id/cancel` backend (`restoreOrderResources`), `ConfirmDialog.tsx` (+ 3 test), & aksi batal di `OrderDetailView.tsx`. | [.changelog/2026-12-17_order-cancel-action.md](.changelog/2026-12-17_order-cancel-action.md) |
 | Notifikasi Toast Global Lintas React Islands (`COMPLETED ✅`) | 2026-12-17 | Store Nanostores `toast.ts` + `<Toaster client:load />` global di `Layout.astro`, terintegrasi di semua form tanpa banner inline, + 2 unit test. | [.changelog/2026-12-17_global-toast-notifications.md](.changelog/2026-12-17_global-toast-notifications.md) |
 | Fase 4 E-Commerce: Fitur Admin (`COMPLETED ✅`) | 2026-12-17 | Panel `/admin` (`requireUser(["admin"])`), 3 tab (Stok & Harga, Tambah Produk, Laporan Penjualan), endpoint admin backend, + 5 unit test. | [.changelog/2026-12-17_ecommerce-fase-4-admin.md](.changelog/2026-12-17_ecommerce-fase-4-admin.md) |
 | Project Bootstrap Workspace AI (`COMPLETED ✅`) | 2026-12-17 | Inisialisasi Preset Standard (`AGENTS.md`, `.agents/rules/`, 6 project skills + `skills-lock.json`, `docs/`, `.changelog/`). | [.changelog/2026-12-17_project-bootstrap.md](.changelog/2026-12-17_project-bootstrap.md) |
