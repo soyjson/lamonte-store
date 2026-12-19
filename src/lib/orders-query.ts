@@ -11,7 +11,8 @@ import type {
 export const orderKeys = {
   all: ["orders"] as const,
   list: () => [...orderKeys.all, "list"] as const,
-  detail: (orderId: number) => [...orderKeys.all, "detail", orderId] as const,
+  detail: (orderNumber: string) =>
+    [...orderKeys.all, "detail", orderNumber] as const,
 };
 
 export function ordersListQueryOptions() {
@@ -22,12 +23,14 @@ export function ordersListQueryOptions() {
   });
 }
 
-export function orderDetailQueryOptions(orderId: number) {
+export function orderDetailQueryOptions(orderNumber: string) {
   return queryOptions({
-    queryKey: orderKeys.detail(orderId),
+    queryKey: orderKeys.detail(orderNumber),
     queryFn: ({ signal }) =>
-      authApi<OrderDetailResponse>(endpoints.orders.detail(orderId), { signal }),
-    enabled: Number.isInteger(orderId) && orderId > 0,
+      authApi<OrderDetailResponse>(endpoints.orders.detail(orderNumber), {
+        signal,
+      }),
+    enabled: orderNumber.trim().length > 0,
   });
 }
 
@@ -40,10 +43,18 @@ export async function submitCheckout(
   });
 }
 
-export async function cancelOrder(
-  orderId: number,
+export async function payOrder(
+  orderNumber: string,
 ): Promise<OrderDetailResponse> {
-  return authApi<OrderDetailResponse>(endpoints.orders.cancel(orderId), {
+  return authApi<OrderDetailResponse>(endpoints.orders.pay(orderNumber), {
+    method: "POST",
+  });
+}
+
+export async function cancelOrder(
+  orderNumber: string,
+): Promise<OrderDetailResponse> {
+  return authApi<OrderDetailResponse>(endpoints.orders.cancel(orderNumber), {
     method: "POST",
   });
 }

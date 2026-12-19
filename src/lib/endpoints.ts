@@ -1,8 +1,4 @@
-import type {
-  MessagesQuery,
-  ProductListQuery,
-  SalesReportQuery,
-} from "../types/api";
+import type { ProductListQuery, SalesReportQuery } from "../types/api";
 
 function buildQuery(params: Record<string, string | number | undefined>): string {
   const qs = new URLSearchParams();
@@ -37,18 +33,18 @@ export const endpoints = {
       })}`,
     detail: (slug: string) => `/api/products/${encodeURIComponent(slug)}`,
   },
+  assistant: {
+    chat: "/api/assistant/chat",
+  },
   orders: {
     list: "/api/orders",
     checkout: "/api/orders/checkout",
-    detail: (orderId: number) => `/api/orders/${orderId}`,
-    cancel: (orderId: number) => `/api/orders/${orderId}/cancel`,
-    messages: (orderId: number, query: MessagesQuery = {}) =>
-      `/api/orders/${orderId}/messages${buildQuery({
-        beforeId: query.beforeId,
-        limit: query.limit,
-      })}`,
-    markRead: (orderId: number) => `/api/orders/${orderId}/messages/read`,
-    chatWsPath: (orderId: number) => `/ws/orders/${orderId}`,
+    detail: (orderNumber: string | number) =>
+      `/api/orders/${encodeURIComponent(String(orderNumber))}`,
+    pay: (orderNumber: string | number) =>
+      `/api/orders/${encodeURIComponent(String(orderNumber))}/pay`,
+    cancel: (orderNumber: string | number) =>
+      `/api/orders/${encodeURIComponent(String(orderNumber))}/cancel`,
   },
   admin: {
     createProduct: "/api/admin/products",

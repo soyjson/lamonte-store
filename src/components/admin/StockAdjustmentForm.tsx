@@ -2,8 +2,28 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { RefreshCw } from "lucide-react";
 import Alert from "../ui/Alert";
+import { Button } from "../ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../ui/card";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 import { StatusBadge } from "../ui/StatusBadge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
+import { Textarea } from "../ui/textarea";
 import ProductPriceForm from "./ProductPriceForm";
 import { ApiError } from "../../lib/api";
 import {
@@ -95,7 +115,7 @@ export default function StockAdjustmentForm({
       const deltaLabel =
         res.data.delta > 0 ? `+${res.data.delta}` : String(res.data.delta);
       toast.success(
-        `Stok ${res.data.sku}: ${res.data.previousStock} → ${res.data.stock} (${deltaLabel})`,
+        `Stok ${res.data.sku} berubah dari ${res.data.previousStock} menjadi ${res.data.stock} (${deltaLabel})`,
         { title: "Stok berhasil diperbarui" },
       );
       reset({ delta: 1, reason: "" });
@@ -161,93 +181,93 @@ export default function StockAdjustmentForm({
           ? initialError
           : null;
 
-  const inputClass =
-    "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm aria-[invalid=true]:border-red-500";
-
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       <section className="space-y-3 lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex-1">
-            <label htmlFor="admin-product-filter" className="sr-only">
+          <div className="min-w-0 flex-1">
+            <Label htmlFor="admin-product-filter" className="sr-only">
               Filter produk stok
-            </label>
-            <input
+            </Label>
+            <Input
               id="admin-product-filter"
               type="search"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
               placeholder="Cari produk berdasarkan nama, SKU, atau kategori…"
-              className="w-full rounded border border-neutral-300 px-3 py-1.5 text-sm"
             />
           </div>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="default"
             disabled={isFetching}
             onClick={() => void refetch()}
-            className="rounded border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-50 disabled:opacity-50"
           >
-            {isFetching ? "Memperbarui…" : "Segarkan"}
-          </button>
+            <RefreshCw
+              className={`size-3.5 ${isFetching ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
+            <span>{isFetching ? "Memperbarui…" : "Segarkan"}</span>
+          </Button>
         </div>
 
         {listError ? (
-          <Alert variant="error" className="flex items-center justify-between gap-3">
+          <Alert
+            variant="error"
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
             <span>{listError}</span>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={() => void refetch()}
-              className="shrink-0 rounded border border-red-300 bg-white px-2.5 py-1 text-xs font-medium text-red-700"
+              className="shrink-0 border-red-300 bg-white text-red-700 hover:bg-red-50 hover:text-red-800"
             >
               Coba Lagi
-            </button>
+            </Button>
           </Alert>
         ) : null}
 
         {isPending && !data ? (
           <div
             aria-busy="true"
-            className="h-64 animate-pulse rounded border border-neutral-200 bg-neutral-100"
+            className="h-64 animate-pulse rounded-xl border border-neutral-200 bg-neutral-100"
           />
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded border border-neutral-200 p-6 text-center text-sm text-neutral-600">
+          <Card className="p-6 text-center text-sm text-ink-muted">
             Tidak ada produk yang cocok.
-          </div>
+          </Card>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-neutral-200 bg-brand-green-soft/50 text-xs text-ink-muted">
-                  <th className="px-3 py-2.5 font-semibold">Produk</th>
-                  <th className="px-3 py-2.5 text-right font-semibold">Harga</th>
-                  <th className="px-3 py-2.5 text-right font-semibold">Stok</th>
-                  <th className="px-3 py-2.5 text-right font-semibold">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-200">
+          <Card className="overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-brand-green-soft/50 hover:bg-brand-green-soft/50">
+                  <TableHead>Produk</TableHead>
+                  <TableHead className="text-right">Harga</TableHead>
+                  <TableHead className="text-right">Stok</TableHead>
+                  <TableHead className="text-right">Aksi</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filteredProducts.map((product) => {
                   const isSelected = selectedProduct?.id === product.id;
                   return (
-                    <tr
+                    <TableRow
                       key={product.id}
-                      className={
-                        isSelected
-                          ? "bg-brand-yellow-soft"
-                          : "hover:bg-neutral-50"
-                      }
+                      data-state={isSelected ? "selected" : undefined}
                     >
-                      <td className="px-3 py-2.5">
-                        <p className="font-semibold text-ink">
-                          {product.name}
-                        </p>
+                      <TableCell>
+                        <p className="font-semibold text-ink">{product.name}</p>
                         <p className="font-mono text-xs text-ink-muted">
                           {product.sku} · {product.category}
                         </p>
-                      </td>
-                      <td className="px-3 py-2.5 text-right text-xs font-medium tabular-nums">
+                      </TableCell>
+                      <TableCell className="text-right text-xs font-medium tabular-nums">
                         {formatIdr(product.basePrice)}
-                      </td>
-                      <td className="px-3 py-2.5 text-right tabular-nums">
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
                         <StatusBadge
                           label={String(product.stock)}
                           tone={
@@ -258,133 +278,141 @@ export default function StockAdjustmentForm({
                                 : "green"
                           }
                         />
-                      </td>
-                      <td className="px-3 py-2.5 text-right">
-                        <button
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <Button
                           type="button"
+                          variant={isSelected ? "default" : "outline"}
+                          size="sm"
                           onClick={() => setSelectedProductId(product.id)}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
-                            isSelected
-                              ? "border-brand-green bg-brand-green text-white"
-                              : "border-neutral-300 bg-white text-ink hover:border-brand-green hover:text-brand-green"
-                          }`}
                         >
                           {isSelected ? "Dipilih" : "Pilih"}
-                        </button>
-                      </td>
-                    </tr>
+                        </Button>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </Card>
         )}
       </section>
 
       <aside className="space-y-6 lg:col-span-5">
-        <div className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-xs">
-          <div>
-            <h2 className="text-base font-semibold text-neutral-900">
-              Form Penyesuaian Stok
-            </h2>
-            <p className="mt-0.5 text-xs text-neutral-500">
+        <Card>
+          <CardHeader className="pb-4">
+            <CardTitle className="text-base">Form Penyesuaian Stok</CardTitle>
+            <CardDescription className="text-xs">
               Gunakan angka positif (+) untuk restock atau negatif (-) untuk
               pengurangan stok.
-            </p>
-          </div>
+            </CardDescription>
+          </CardHeader>
 
-          {selectedProduct ? (
-            <div className="rounded-lg border border-brand-yellow-border bg-brand-yellow-soft p-3 text-sm">
-              <p className="font-semibold text-ink">{selectedProduct.name}</p>
-              <p className="font-mono text-xs text-ink-muted">
-                {selectedProduct.sku} · Stok saat ini:{" "}
-                <strong className="text-brand-green tabular-nums">
-                  {selectedProduct.stock}
-                </strong>
-              </p>
-            </div>
-          ) : (
-            <Alert variant="info">
-              Belum ada produk tersedia untuk disesuaikan stoknya.
-            </Alert>
-          )}
-
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            noValidate
-            className="space-y-4"
-          >
-            <div>
-              <label htmlFor="stock-delta" className="mb-1 block text-sm font-medium">
-                Perubahan Stok (Delta)
-              </label>
-              <input
-                id="stock-delta"
-                type="number"
-                step={1}
-                placeholder="Contoh: 25 atau -5"
-                aria-invalid={!!errors.delta}
-                aria-describedby={errors.delta ? "stock-delta-error" : undefined}
-                className={`${inputClass} tabular-nums`}
-                {...register("delta", {
-                  setValueAs: (v: string) =>
-                    v === "" ? Number.NaN : Number(v),
-                })}
-              />
-              {errors.delta ? (
-                <p id="stock-delta-error" className="mt-1 text-xs text-red-600">
-                  {errors.delta.message}
+          <CardContent className="space-y-4">
+            {selectedProduct ? (
+              <div className="rounded-lg border border-brand-yellow-border bg-brand-yellow-soft p-3 text-sm">
+                <p className="font-semibold text-ink">{selectedProduct.name}</p>
+                <p className="font-mono text-xs text-ink-muted">
+                  {selectedProduct.sku} · Stok saat ini:{" "}
+                  <strong className="text-brand-green tabular-nums">
+                    {selectedProduct.stock}
+                  </strong>
                 </p>
-              ) : projectedStock !== null ? (
-                <p
-                  className={`mt-1 text-xs tabular-nums ${
-                    projectedStock < 0 ? "text-red-600" : "text-neutral-500"
-                  }`}
-                >
-                  Proyeksi stok akhir: <strong>{projectedStock}</strong>
-                  {projectedStock < 0
-                    ? " (akan ditolak backend karena < 0)"
-                    : ""}
-                </p>
-              ) : null}
-            </div>
+              </div>
+            ) : (
+              <Alert variant="info">
+                Belum ada produk tersedia untuk disesuaikan stoknya.
+              </Alert>
+            )}
 
-            <div>
-              <label htmlFor="stock-reason" className="mb-1 block text-sm font-medium">
-                Alasan Penyesuaian
-              </label>
-              <textarea
-                id="stock-reason"
-                rows={3}
-                placeholder="Contoh: Restock dari supplier batch Desember"
-                aria-invalid={!!errors.reason}
-                aria-describedby={
-                  errors.reason ? "stock-reason-error" : undefined
-                }
-                className={inputClass}
-                {...register("reason")}
-              />
-              {errors.reason ? (
-                <p id="stock-reason-error" className="mt-1 text-xs text-red-600">
-                  {errors.reason.message}
-                </p>
-              ) : null}
-            </div>
-
-            <button
-              type="submit"
-              disabled={!selectedProduct || isSubmitting || mutation.isPending}
-              className="w-full rounded-xl bg-brand-green px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark disabled:cursor-not-allowed disabled:opacity-50"
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="space-y-4"
             >
-              {isSubmitting || mutation.isPending
-                ? "Menyimpan Perubahan…"
-                : "Simpan Penyesuaian Stok"}
-            </button>
-          </form>
-        </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="stock-delta">Perubahan Stok (Delta)</Label>
+                <Input
+                  id="stock-delta"
+                  type="number"
+                  step={1}
+                  placeholder="Contoh: 25 atau -5"
+                  aria-invalid={!!errors.delta}
+                  aria-describedby={
+                    errors.delta ? "stock-delta-error" : undefined
+                  }
+                  className="tabular-nums"
+                  {...register("delta", {
+                    setValueAs: (v: string) =>
+                      v === "" ? Number.NaN : Number(v),
+                  })}
+                />
+                {errors.delta ? (
+                  <p
+                    id="stock-delta-error"
+                    className="text-xs font-medium text-red-600"
+                  >
+                    {errors.delta.message}
+                  </p>
+                ) : projectedStock !== null ? (
+                  <p
+                    className={`text-xs tabular-nums ${
+                      projectedStock < 0
+                        ? "font-medium text-red-600"
+                        : "text-ink-muted"
+                    }`}
+                  >
+                    Proyeksi stok akhir: <strong>{projectedStock}</strong>
+                    {projectedStock < 0
+                      ? " (akan ditolak backend karena < 0)"
+                      : ""}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="stock-reason">Alasan Penyesuaian</Label>
+                <Textarea
+                  id="stock-reason"
+                  rows={3}
+                  placeholder="Contoh: Restock dari supplier batch Desember"
+                  aria-invalid={!!errors.reason}
+                  aria-describedby={
+                    errors.reason ? "stock-reason-error" : undefined
+                  }
+                  {...register("reason")}
+                />
+                {errors.reason ? (
+                  <p
+                    id="stock-reason-error"
+                    className="text-xs font-medium text-red-600"
+                  >
+                    {errors.reason.message}
+                  </p>
+                ) : null}
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={
+                  !selectedProduct || isSubmitting || mutation.isPending
+                }
+                className="w-full"
+              >
+                {isSubmitting || mutation.isPending
+                  ? "Menyimpan Perubahan…"
+                  : "Simpan Penyesuaian Stok"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
 
         {selectedProduct ? (
-          <ProductPriceForm key={selectedProduct.id} product={selectedProduct} />
+          <ProductPriceForm
+            key={selectedProduct.id}
+            product={selectedProduct}
+          />
         ) : null}
       </aside>
     </div>

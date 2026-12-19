@@ -1,5 +1,7 @@
 import { useState } from "react";
 import Providers from "../Providers";
+import { Button } from "../ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import CreateProductForm from "./CreateProductForm";
 import SalesReportSection from "./SalesReportSection";
 import StockAdjustmentForm from "./StockAdjustmentForm";
@@ -23,72 +25,47 @@ function AdminDashboardInner({
   const [activeTab, setActiveTab] = useState<AdminTab>("stock");
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-3">
-        <div role="tablist" aria-label="Menu Admin" className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "stock"}
-            onClick={() => setActiveTab("stock")}
-            className={`rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
-              activeTab === "stock"
-                ? "border-brand-green bg-brand-green text-white"
-                : "border-neutral-300 bg-white text-neutral-700 hover:border-brand-green/50 hover:bg-brand-green-soft/40"
-            }`}
-          >
+    <Tabs
+      value={activeTab}
+      onValueChange={(value) => setActiveTab(value as AdminTab)}
+      className="space-y-2"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-4">
+        <TabsList aria-label="Menu Admin" className="w-full sm:w-auto">
+          <TabsTrigger value="stock" className="flex-1 sm:flex-initial">
             Stok &amp; Harga
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "create"}
-            onClick={() => setActiveTab("create")}
-            className={`rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
-              activeTab === "create"
-                ? "border-brand-green bg-brand-green text-white"
-                : "border-neutral-300 bg-white text-neutral-700 hover:border-brand-green/50 hover:bg-brand-green-soft/40"
-            }`}
-          >
+          </TabsTrigger>
+          <TabsTrigger value="create" className="flex-1 sm:flex-initial">
             Tambah Produk
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "sales"}
-            onClick={() => setActiveTab("sales")}
-            className={`rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
-              activeTab === "sales"
-                ? "border-brand-green bg-brand-green text-white"
-                : "border-neutral-300 bg-white text-neutral-700 hover:border-brand-green/50 hover:bg-brand-green-soft/40"
-            }`}
-          >
+          </TabsTrigger>
+          <TabsTrigger value="sales" className="flex-1 sm:flex-initial">
             Laporan Penjualan
-          </button>
-        </div>
+          </TabsTrigger>
+        </TabsList>
 
-        <a
-          href="/orders"
-          className="text-sm font-semibold text-brand-green hover:underline"
-        >
-          Kelola Semua Pesanan
-        </a>
+        <Button asChild variant="outline" size="sm">
+          <a href="/orders">Kelola Semua Pesanan</a>
+        </Button>
       </div>
 
-      {activeTab === "stock" ? (
+      <TabsContent value="stock">
         <StockAdjustmentForm
           initialProducts={initialProducts}
           initialError={initialProductsError}
         />
-      ) : activeTab === "create" ? (
+      </TabsContent>
+
+      <TabsContent value="create">
         <CreateProductForm />
-      ) : (
+      </TabsContent>
+
+      <TabsContent value="sales">
         <SalesReportSection
           initialReport={initialReport}
           initialError={initialReportError}
         />
-      )}
-    </div>
+      </TabsContent>
+    </Tabs>
   );
 }
 

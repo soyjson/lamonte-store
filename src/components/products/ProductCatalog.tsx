@@ -2,7 +2,18 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Providers from "../Providers";
 import Alert from "../ui/Alert";
+import { Button } from "../ui/button";
+import { Card, CardContent } from "../ui/card";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 import Pagination from "../ui/Pagination";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 import ProductCard from "./ProductCard";
 import {
   normalizeProductListQuery,
@@ -115,87 +126,85 @@ function ProductCatalogInner({
 
   return (
     <div className="space-y-6">
-      <section
-        aria-label="Filter produk"
-        className="grid gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs sm:grid-cols-12"
-      >
-        <div className="sm:col-span-5">
-          <label
-            htmlFor="product-search"
-            className="mb-1 block text-xs font-semibold text-ink"
-          >
-            Cari Nama / SKU
-          </label>
-          <input
-            id="product-search"
-            type="search"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Contoh: Kaos atau LMT-SET-001"
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm"
-          />
-        </div>
-
-        <div className="sm:col-span-4">
-          <label
-            htmlFor="product-category"
-            className="mb-1 block text-xs font-semibold text-ink"
-          >
-            Kategori (exact match)
-          </label>
-          <input
-            id="product-category"
-            type="text"
-            value={categoryInput}
-            onChange={(e) => setCategoryInput(e.target.value)}
-            placeholder="Contoh: setelan-anak"
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm"
-          />
-        </div>
-
-        <div className="sm:col-span-3">
-          <label
-            htmlFor="product-package"
-            className="mb-1 block text-xs font-semibold text-ink"
-          >
-            Tipe Produk
-          </label>
-          <select
-            id="product-package"
-            value={query.isPackage ?? ""}
-            onChange={(e) => handlePackageChange(e.target.value)}
-            className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm"
-          >
-            <option value="">Semua</option>
-            <option value="true">Paket Usaha</option>
-            <option value="false">Satuan</option>
-          </select>
-        </div>
-
-        {hasActiveFilter ? (
-          <div className="flex items-center justify-between pt-1 text-xs text-ink-muted sm:col-span-12">
-            <span>Filter aktif diterapkan.</span>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="font-semibold text-brand-green hover:underline"
-            >
-              Reset Filter
-            </button>
+      <Card>
+        <CardContent className="grid gap-3 p-4 sm:grid-cols-12">
+          <div className="space-y-1.5 sm:col-span-5">
+            <Label htmlFor="product-search" className="text-xs">
+              Cari Nama / SKU
+            </Label>
+            <Input
+              id="product-search"
+              type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Contoh: Kaos atau LMT-SET-001"
+            />
           </div>
-        ) : null}
-      </section>
+
+          <div className="space-y-1.5 sm:col-span-4">
+            <Label htmlFor="product-category" className="text-xs">
+              Kategori (exact match)
+            </Label>
+            <Input
+              id="product-category"
+              type="text"
+              value={categoryInput}
+              onChange={(e) => setCategoryInput(e.target.value)}
+              placeholder="Contoh: setelan-anak"
+            />
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-3">
+            <Label htmlFor="product-package" className="text-xs">
+              Tipe Produk
+            </Label>
+            <Select
+              value={query.isPackage ?? "all"}
+              onValueChange={handlePackageChange}
+            >
+              <SelectTrigger id="product-package" aria-label="Tipe Produk">
+                <SelectValue placeholder="Pilih tipe produk" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Semua</SelectItem>
+                <SelectItem value="true">Paket Usaha</SelectItem>
+                <SelectItem value="false">Satuan</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {hasActiveFilter ? (
+            <div className="flex items-center justify-between pt-1 text-xs text-ink-muted sm:col-span-12">
+              <span>Filter aktif diterapkan.</span>
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                onClick={handleResetFilters}
+                className="h-auto px-0 text-xs font-semibold"
+              >
+                Reset Filter
+              </Button>
+            </div>
+          ) : null}
+        </CardContent>
+      </Card>
 
       {errorMessage ? (
-        <Alert variant="error" className="flex items-center justify-between gap-4">
+        <Alert
+          variant="error"
+          className="flex flex-wrap items-center justify-between gap-4"
+        >
           <span>{errorMessage}</span>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={() => void refetch()}
-            className="shrink-0 rounded border border-red-300 bg-white px-3 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
+            className="shrink-0 border-red-300 text-red-700 hover:border-red-400 hover:bg-red-50 hover:text-red-800"
           >
             Coba Lagi
-          </button>
+          </Button>
         </Alert>
       ) : null}
 
@@ -207,28 +216,28 @@ function ProductCatalogInner({
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-52 animate-pulse rounded border border-neutral-200 bg-neutral-100"
+              className="h-56 animate-pulse rounded-xl border border-neutral-200 bg-neutral-100"
             />
           ))}
         </div>
       ) : data && data.data.length === 0 ? (
-        <div className="rounded-xl border border-neutral-200 bg-white p-8 text-center">
+        <Card className="p-8 text-center">
           <p className="text-sm font-medium text-ink">
             Tidak ada produk yang cocok dengan filter saat ini.
           </p>
           {hasActiveFilter ? (
-            <button
+            <Button
               type="button"
               onClick={handleResetFilters}
-              className="mt-3 rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white hover:bg-brand-green-dark"
+              className="mt-4"
             >
               Tampilkan Semua Produk
-            </button>
+            </Button>
           ) : null}
-        </div>
+        </Card>
       ) : data ? (
         <>
-          <div className="flex items-center justify-between text-xs text-neutral-500">
+          <div className="flex items-center justify-between text-xs text-ink-muted">
             <span className="tabular-nums">
               Menampilkan {data.data.length} dari {data.meta.total} produk
             </span>

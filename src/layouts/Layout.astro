@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import AuthStatus from "../components/AuthStatus.astro";
 import CartIconButton from "../components/CartIconButton";
+import LamonaChatWidget from "../components/LamonaChatWidget";
 import MobileDockNav from "../components/MobileDockNav";
 import Toaster from "../components/ui/Toaster";
 
@@ -171,7 +172,7 @@ const navLinkClass = (active: boolean) =>
           <ul class="space-y-1.5 text-xs text-ink-muted">
             <li>
               <a href="/orders" class="hover:text-brand-green hover:underline">
-                Riwayat Pesanan &amp; Chat
+                Riwayat Pesanan
               </a>
             </li>
             <li>
@@ -187,6 +188,7 @@ const navLinkClass = (active: boolean) =>
       </div>
     </footer>
 
+    <LamonaChatWidget client:load />
     <MobileDockNav client:load pathname={pathname} user={user} />
 
     <script is:inline>

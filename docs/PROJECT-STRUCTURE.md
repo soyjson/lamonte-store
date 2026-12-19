@@ -29,40 +29,48 @@ lamonte-frontend-pretest/
 │   │   │   ├── SalesReportSection.tsx # Filter periode, preset, KPI, & Top 5 Produk Terlaris
 │   │   │   └── StockAdjustmentForm.tsx # Tabel produk, form penyesuaian stok, & panel harga
 │   │   ├── cart/
-│   │   │   └── CartCheckoutView.tsx   # UI keranjang & form checkout (RHF + Zod v4 + toast)
+│   │   │   ├── CartCheckoutView.tsx   # UI keranjang (checkbox seleksi, QuantityStepper) & Ringkasan Belanja (RHF + Zod v4)
+│   │   │   └── CartCheckoutView.test.tsx # Unit test komponen CartCheckoutView
 │   │   ├── orders/
-│   │   │   ├── OrderChatPanel.tsx     # Live chat REST cursor + WebSocket per order
-│   │   │   ├── OrderCountdown.tsx     # Countdown batas pembayaran berbasis deadline
-│   │   │   ├── OrderDetailView.tsx    # Detail pesanan, lookup nama produk, & batalkan pesanan
-│   │   │   └── OrderList.tsx          # Daftar pesanan + filter status
+│   │   │   ├── OrderCountdown.tsx     # Countdown batas pembayaran berbasis deadline (shadcn/ui Alert + Badge)
+│   │   │   ├── OrderDetailView.tsx    # Detail pesanan (Bayar/Batal/Countdown khusus pemilik; admin read-only)
+│   │   │   ├── OrderDetailView.test.tsx # Unit test hak akses pemilik vs admin read-only
+│   │   │   └── OrderList.tsx          # Daftar pesanan + filter status (shadcn/ui Tabs tanpa outline klik)
 │   │   ├── products/
-│   │   │   ├── PriceTierTable.tsx     # Tabel tier harga grosir + highlight tier aktif
-│   │   │   ├── ProductCard.tsx        # Kartu produk di katalog
-│   │   │   ├── ProductCatalog.tsx     # Island katalog (filter, debounce search, pagination)
-│   │   │   ├── ProductDetailPanel.tsx # Panel detail produk, stepper qty, & tambah keranjang
-│   │   │   └── ProductDetailPanel.test.tsx # Unit test komponen ProductDetailPanel
+│   │   │   ├── PriceTierTable.tsx     # Tabel tier harga grosir (2 kolom + badge Diterapkan pada tier aktif)
+│   │   │   ├── ProductCard.tsx        # Kartu produk di katalog (shadcn/ui Card/Badge/Button)
+│   │   │   ├── ProductCatalog.tsx     # Island katalog (Select tipe produk, debounce search, pagination)
+│   │   │   ├── ProductDetailPanel.tsx # Panel detail produk (QuantityStepper, Pesan Sekarang, Drawer/Sheet keranjang)
+│   │   │   └── ProductDetailPanel.test.tsx # Unit test komponen ProductDetailPanel (5 test)
 │   │   ├── ui/
 │   │   │   ├── Alert.tsx              # Banner feedback berbasis cva (AlertTitle, AlertDescription)
 │   │   │   ├── ConfirmDialog.tsx      # Modal dialog konfirmasi berbasis shadcn/ui Dialog + Button
 │   │   │   ├── ConfirmDialog.test.tsx # Unit test komponen ConfirmDialog
-│   │   │   ├── Pagination.tsx         # Navigasi halaman aksesibel
-│   │   │   ├── StatusBadge.tsx        # Badge status umum & OrderStatusBadge
+│   │   │   ├── Pagination.tsx         # Navigasi halaman aksesibel berbasis shadcn/ui Button
+│   │   │   ├── QuantityStepper.tsx    # Komponen stepper qty (-/+) reusable (sm/md, input angka saja)
+│   │   │   ├── QuantityStepper.test.tsx # Unit test komponen QuantityStepper
+│   │   │   ├── StatusBadge.tsx        # Badge status umum & OrderStatusBadge berbasis shadcn/ui Badge
 │   │   │   ├── Toaster.tsx            # Wrapper global SonnerToaster untuk Layout.astro
 │   │   │   ├── badge.tsx              # Primitif shadcn/ui Badge (varian tema Lamonte)
 │   │   │   ├── button.tsx             # Primitif shadcn/ui Button (cva + Radix Slot)
 │   │   │   ├── card.tsx               # Primitif shadcn/ui Card
-│   │   │   ├── checkbox.tsx           # Primitif shadcn/ui Checkbox (Radix)
+│   │   │   ├── checkbox.tsx           # Primitif shadcn/ui Checkbox (Radix, termasuk state indeterminate)
 │   │   │   ├── dialog.tsx             # Primitif shadcn/ui Dialog (Radix)
+│   │   │   ├── drawer.tsx             # Primitif shadcn/ui Drawer (vaul, mobile/tab)
 │   │   │   ├── input.tsx              # Primitif shadcn/ui Input
 │   │   │   ├── label.tsx              # Primitif shadcn/ui Label (Radix)
 │   │   │   ├── popover.tsx            # Primitif shadcn/ui Popover (Radix)
+│   │   │   ├── select.tsx             # Primitif shadcn/ui Select (Radix)
 │   │   │   ├── separator.tsx          # Primitif shadcn/ui Separator (Radix)
-│   │   │   ├── sonner.tsx             # Primitif shadcn/ui Sonner (top-right, slide kanan)
+│   │   │   ├── sheet.tsx              # Primitif shadcn/ui Sheet (Radix Dialog, desktop side panel)
+│   │   │   ├── sonner.tsx             # Primitif shadcn/ui Sonner (top-right, slide responsif)
 │   │   │   ├── table.tsx              # Primitif shadcn/ui Table
 │   │   │   ├── tabs.tsx               # Primitif shadcn/ui Tabs (Radix)
 │   │   │   └── textarea.tsx           # Primitif shadcn/ui Textarea
 │   │   ├── AuthStatus.astro           # Status sesi (UserMenuPopover) & tombol Masuk (shadcn/ui Button)
 │   │   ├── CartIconButton.tsx         # Tombol ikon keranjang + badge jumlah hydration-safe (md+)
+│   │   ├── LamonaChatWidget.tsx       # Floating Live Chat global chatbot RAG "Lamona" kanan bawah semua halaman
+│   │   ├── LamonaChatWidget.test.tsx  # Unit test komponen LamonaChatWidget
 │   │   ├── LoginForm.tsx              # Form login React (RHF + Zod, checkbox sandi, Google OAuth)
 │   │   ├── LoginForm.test.tsx         # Unit test komponen LoginForm
 │   │   ├── MobileDockNav.tsx          # Bottom dock seluler (4 menu + panel Akun di antara header & dock)
@@ -79,20 +87,18 @@ lamonte-frontend-pretest/
 │   │   ├── admin-schemas.test.ts      # Unit test Vitest untuk admin-schemas.ts
 │   │   ├── api.ts                     # Fetch client SSR/browser + kelas ApiError
 │   │   ├── auth-api.ts                # Wrapper API browser dengan auto-redirect 401
-│   │   ├── chat-query.ts              # Helper REST chat (messages cursor & mark-read)
-│   │   ├── chat-ws.ts                 # Utilitas WebSocket chat (parser, dedupe, close 1008)
-│   │   ├── chat-ws.test.ts            # Unit test Vitest untuk chat-ws.ts
 │   │   ├── checkout-schema.ts         # Skema Zod v4 checkout & builder payload tanpa unitPrice
 │   │   ├── checkout-schema.test.ts    # Unit test Vitest untuk checkout-schema.ts
 │   │   ├── csrf.ts                    # Deteksi cross-site request (Sec-Fetch-Site / Origin)
-│   │   ├── endpoints.ts               # SSOT registry path REST & WebSocket backend
-│   │   ├── format.ts                  # Formatter IDR, tanggal lokal, & metadata status order
+│   │   ├── endpoints.ts               # SSOT registry path REST backend Lamonte (termasuk /api/assistant/chat)
+│   │   ├── format.ts                  # Formatter IDR (Rp{price}), tanggal lokal, & metadata status order
 │   │   ├── format.test.ts             # Unit test Vitest untuk format.ts
 │   │   ├── google-oauth.ts            # Helper server Google OAuth 2.0 (PKCE S256, state, cookie httpOnly)
 │   │   ├── google-oauth.test.ts       # Unit test Vitest untuk google-oauth.ts
 │   │   ├── google-oauth-errors.ts     # Mapper pesan error Google OAuth (browser-safe)
 │   │   ├── guard.ts                   # Helper SSR requireUser(ctx, roles?)
 │   │   ├── http.ts                    # Helper Response JSON (cache-control: no-store)
+│   │   ├── lamona-query.ts            # Helper API chat publik chatbot RAG Lamona (/api/assistant/chat)
 │   │   ├── orders-query.ts            # TanStack Query options & mutasi checkout/cancel orders
 │   │   ├── pricing.ts                 # Kalkulasi tier harga grosir & validasi kuantitas
 │   │   ├── pricing.test.ts            # Unit test Vitest untuk pricing.ts
@@ -115,7 +121,7 @@ lamonte-frontend-pretest/
 │   │   │   └── [...path].ts           # Catch-all BFF proxy /api/* (CSRF, Bearer, blokir webhooks/cron)
 │   │   ├── orders/
 │   │   │   ├── index.astro            # Halaman SSR daftar pesanan (/orders, requireUser)
-│   │   │   └── [id].astro             # Halaman SSR detail pesanan & live chat (/orders/[id], requireUser)
+│   │   │   └── [order_number].astro   # Halaman SSR detail pesanan (/orders/[order_number], redirect 403 -> /orders)
 │   │   ├── products/
 │   │   │   ├── index.astro            # Halaman SSR katalog produk (/products)
 │   │   │   └── [slug].astro           # Halaman SSR detail produk (/products/[slug])

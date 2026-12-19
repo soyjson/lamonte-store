@@ -15,10 +15,12 @@ const dateFormatter = new Intl.DateTimeFormat("id-ID", {
   dateStyle: "medium",
 });
 
-/** Format integer IDR (contoh: 125000 -> "Rp 125.000"). */
+/** Format integer IDR tanpa spasi setelah Rp (contoh: 125000 -> "Rp125.000"). */
 export function formatIdr(amount: number): string {
-  if (!Number.isFinite(amount)) return "Rp 0";
-  return idrFormatter.format(Math.trunc(amount)).replace(/\u00A0/g, " ");
+  if (!Number.isFinite(amount)) return "Rp0";
+  return idrFormatter
+    .format(Math.trunc(amount))
+    .replace(/Rp[\s\u00A0]+/g, "Rp");
 }
 
 /** Format string ISO 8601 ke tanggal & jam lokal Indonesia. */

@@ -1,6 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ProductDetailPanel from "../../components/products/ProductDetailPanel";
+import Alert from "../../components/ui/Alert";
+import { buttonVariants } from "../../components/ui/button";
 import { api, ApiError } from "../../lib/api";
 import { endpoints } from "../../lib/endpoints";
 import type { Product, ProductResponse } from "../../types/api";
@@ -44,9 +46,13 @@ const pageTitle = product
     <nav aria-label="Breadcrumb">
       <a
         href="/products"
-        class="inline-flex items-center text-sm font-medium text-ink-muted hover:text-brand-green hover:underline"
+        class={buttonVariants({
+          variant: "ghost",
+          size: "sm",
+          className: "-ml-3 text-ink-muted hover:text-brand-green",
+        })}
       >
-        ← Kembali ke Katalog Produk
+        Kembali ke Katalog Produk
       </a>
     </nav>
 
@@ -54,7 +60,10 @@ const pageTitle = product
       product ? (
         <ProductDetailPanel client:load product={product} />
       ) : notFound ? (
-        <section class="rounded-xl border border-neutral-200 bg-white p-8 text-center">
+        <section
+          data-slot="card"
+          class="rounded-xl border border-neutral-200 bg-card p-8 text-center shadow-xs"
+        >
           <h1 class="text-xl font-bold text-ink">Produk tidak ditemukan</h1>
           <p class="mt-2 text-sm text-ink-muted">
             Produk yang kamu cari mungkin sudah dihapus atau alamat slug tidak
@@ -62,18 +71,13 @@ const pageTitle = product
           </p>
           <a
             href="/products"
-            class="mt-4 inline-block rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white hover:bg-brand-green-dark"
+            class={buttonVariants({ variant: "default", className: "mt-4" })}
           >
             Lihat Semua Produk
           </a>
         </section>
       ) : (
-        <div
-          role="alert"
-          class="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-        >
-          {errorMessage}
-        </div>
+        <Alert variant="error">{errorMessage}</Alert>
       )
     }
   </main>

@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { formatDate, formatDateTime, formatIdr, getOrderStatusMeta } from "./format";
 
 describe("format utilities", () => {
-  it("memformat integer IDR dengan pemisah ribuan Indonesia", () => {
-    expect(formatIdr(0)).toBe("Rp 0");
-    expect(formatIdr(125000)).toBe("Rp 125.000");
-    expect(formatIdr(1500000)).toBe("Rp 1.500.000");
-    expect(formatIdr(Number.NaN)).toBe("Rp 0");
+  it("memformat integer IDR tanpa spasi setelah Rp dengan pemisah ribuan Indonesia", () => {
+    expect(formatIdr(0)).toBe("Rp0");
+    expect(formatIdr(125000)).toBe("Rp125.000");
+    expect(formatIdr(1500000)).toBe("Rp1.500.000");
+    expect(formatIdr(-25000)).toBe("-Rp25.000");
+    expect(formatIdr(Number.NaN)).toBe("Rp0");
   });
 
   it("menangani tanggal valid dan tidak valid dengan aman", () => {

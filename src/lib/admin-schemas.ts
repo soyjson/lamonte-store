@@ -32,7 +32,7 @@ export const priceTierSchema = z.object({
   unitPrice: z
     .number({ error: "Harga tier wajib berupa angka" })
     .int({ error: "Harga tier harus bilangan bulat IDR" })
-    .min(1, { error: "Harga tier minimal Rp 1" })
+    .min(1, { error: "Harga tier minimal Rp1" })
     .max(MAX_PRODUCT_PRICE, { error: "Harga tier terlalu besar" }),
 });
 
@@ -79,7 +79,7 @@ export const createProductSchema = z.object({
   basePrice: z
     .number({ error: "Harga dasar wajib berupa angka" })
     .int({ error: "Harga dasar harus bilangan bulat IDR" })
-    .min(1, { error: "Harga dasar minimal Rp 1" })
+    .min(1, { error: "Harga dasar minimal Rp1" })
     .max(MAX_PRODUCT_PRICE, { error: "Harga dasar terlalu besar" }),
   stock: z
     .number({ error: "Stok awal wajib berupa angka" })
@@ -95,7 +95,7 @@ export const updateProductPriceSchema = z.object({
   basePrice: z
     .number({ error: "Harga dasar wajib berupa angka" })
     .int({ error: "Harga dasar harus bilangan bulat IDR" })
-    .min(1, { error: "Harga dasar minimal Rp 1" })
+    .min(1, { error: "Harga dasar minimal Rp1" })
     .max(MAX_PRODUCT_PRICE, { error: "Harga dasar terlalu besar" }),
   tiers: uniqueTiersSchema,
 }) satisfies z.ZodType<UpdateProductPriceRequest>;

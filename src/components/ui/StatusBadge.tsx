@@ -1,11 +1,12 @@
 import type { OrderStatus } from "../../types/api";
 import { getOrderStatusMeta, type StatusTone } from "../../lib/format";
+import { Badge, type BadgeProps } from "./badge";
 
-const TONE_STYLES: Record<StatusTone, string> = {
-  amber: "border-amber-200 bg-amber-50 text-amber-800",
-  green: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  neutral: "border-neutral-200 bg-neutral-100 text-neutral-700",
-  red: "border-red-200 bg-red-50 text-red-700",
+const TONE_TO_VARIANT: Record<StatusTone, BadgeProps["variant"]> = {
+  amber: "warning",
+  green: "greenSoft",
+  neutral: "muted",
+  red: "destructive",
 };
 
 interface StatusBadgeProps {
@@ -14,13 +15,7 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ label, tone = "neutral" }: StatusBadgeProps) {
-  return (
-    <span
-      className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${TONE_STYLES[tone]}`}
-    >
-      {label}
-    </span>
-  );
+  return <Badge variant={TONE_TO_VARIANT[tone]}>{label}</Badge>;
 }
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {

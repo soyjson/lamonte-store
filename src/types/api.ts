@@ -202,6 +202,35 @@ export type WsServerFrame =
 /** Kode close: 1008 = handshake ditolak / token expired. */
 export const WS_CLOSE_POLICY_VIOLATION = 1008;
 
+/* ---------- Lamona RAG Assistant ---------- */
+
+export type LamonaDocKind = "product" | "voucher" | "kb";
+
+export interface LamonaSource {
+  kind: LamonaDocKind;
+  title: string;
+  url?: string;
+  snippet: string;
+}
+
+export interface LamonaHistoryTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface LamonaChatRequest {
+  message: string;
+  history?: LamonaHistoryTurn[];
+}
+
+export interface LamonaChatResponse {
+  data: {
+    reply: string;
+    sources: LamonaSource[];
+    mode: "gemini" | "fallback";
+  };
+}
+
 /* ---------- Admin ---------- */
 
 export interface StockAdjustmentRequest {

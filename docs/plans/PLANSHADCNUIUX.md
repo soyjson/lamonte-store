@@ -1,6 +1,6 @@
 # PLANSHADCNUIUX — Redesign UI/UX Menyeluruh dengan shadcn/ui, antislop, Mobile Dock & Auto-Hide Navbar
 
-> **Status:** IN PROGRESS
+> **Status:** COMPLETED
 > **Goal:** Memigrasikan seluruh komponen UI aplikasi Lamonte ke **shadcn/ui** (Button, Card, Badge, Input, Label, Textarea, Checkbox, Tabs, Dialog, Popover, Sonner Toast, Alert, Separator, Table, Pagination), memperbarui UX navigasi (**Mobile Bottom Dock** berbasis ikon & **Desktop Auto-Hide Header** saat scroll, ikon keranjang di dekat `<AuthStatus />`, menonaktifkan Astro Dev Toolbar), mengembalikan section **Rekomendasi Terpilih** di Beranda menjadi susunan vertikal di mobile, serta memastikan seluruh halaman lulus filter **`antislop`** (R-01 s.d. R-40, C-1 s.d. C-5, dan Delivery Gate).
 > **Mode:** BERTAHAP (dipilih Kenzo, 2026-12-18)
 > **Aturan eksekusi (BERTAHAP):** 1 fase per iterasi → `IMPLEMENTED — AWAITING APPROVAL` → approve Kenzo (ceklis kotak) → tanya Kenzo apakah lanjut → lanjut ke fase berikutnya hanya bila diinstruksikan. Tanpa auto-commit.
@@ -92,24 +92,24 @@ flowchart TD
 
 ---
 
-### [ ] Fase 3 — Redesign Katalog Produk, Detail Produk & Keranjang/Checkout (`/products`, `/products/[slug]`, `/cart`)
+### [x] Fase 3 — Redesign Katalog Produk, Detail Produk & Keranjang/Checkout (`/products`, `/products/[slug]`, `/cart`)
 > Delegasi: tidak
 
-- [ ] Migrasikan `src/components/products/ProductCard.tsx`, `ProductCatalog.tsx`, `PriceTierTable.tsx`, dan `ProductDetailPanel.tsx` ke `shadcn/ui` (`Card`, `Badge`, `Button`, `Input`, `Label`, `Table`, `Alert`, `Pagination`).
-- [ ] Perbarui `src/components/ui/Pagination.tsx`, `StatusBadge.tsx`, dan `Alert.tsx` agar dibangun di atas primitif `shadcn/ui` (`Button`, `Badge`, `Alert`).
-- [ ] Migrasikan `src/components/cart/CartCheckoutView.tsx` ke `shadcn/ui` (`Card`, `Button`, `Input`, `Label`, `Textarea`, `Separator`, `Badge`, `Alert`) sambil mempertahankan seluruh kontrak validasi Zod v4 (tanpa `unitPrice`), proteksi stok, dan Sonner toast.
-- [ ] Perbarui & jalankan `ProductDetailPanel.test.tsx` agar semua skenario tetap **PASS**.
-- [ ] Verifikasi: `bun run test -- --run`, `bunx tsc --noEmit`, dan `bun run build`.
+- [x] Migrasikan `src/components/products/ProductCard.tsx`, `ProductCatalog.tsx` (`shadcn/ui` `Select`), `PriceTierTable.tsx` (tanpa kolom Status + badge **Diterapkan**), dan `ProductDetailPanel.tsx` (`QuantityStepper`, tombol **Pesan Sekarang**, `Drawer` mobile/tab & `Sheet` desktop **"Berhasil ditambahkan"**) ke `shadcn/ui`.
+- [x] Perbarui `src/components/ui/Pagination.tsx`, `StatusBadge.tsx`, `Alert.tsx`, serta tambahkan `select.tsx`, `drawer.tsx`, `sheet.tsx`, dan komponen reusable `QuantityStepper.tsx` (+ 2 unit test).
+- [x] Migrasikan `src/components/cart/CartCheckoutView.tsx` ke `shadcn/ui` (`Card`, `Button`, `Checkbox` per item + **Pilih Semua**, `QuantityStepper`, ikon hapus `size-5` sejajar stepper di kanan bawah di bawah harga, **Ringkasan Belanja** tanpa textarea alamat, tombol **Lanjut ke Pembayaran**) + seragamkan format harga `Rp{price}` di seluruh halaman.
+- [x] Perbarui & jalankan `ProductDetailPanel.test.tsx`, `CartCheckoutView.test.tsx`, `QuantityStepper.test.tsx`, `checkout-schema.test.ts`, & `format.test.ts` (semua **PASS**).
+- [x] Verifikasi: `bun run test -- --run` (50/50), `bunx tsc --noEmit`, dan `bun run build`.
 
 ---
 
-### [ ] Fase 4 — Redesign Orders, Live Chat & Admin Panel (`/orders`, `/orders/[id]`, `/admin`) + Verifikasi Akhir & Delivery Gate
+### [x] Fase 4 — Redesign Orders, Live Chat & Admin Panel (`/orders`, `/orders/[id]`, `/admin`) + Verifikasi Akhir & Delivery Gate
 > Delegasi: tidak
 
-- [ ] Migrasikan `src/components/orders/OrderList.tsx`, `OrderDetailView.tsx`, `OrderCountdown.tsx`, dan `OrderChatPanel.tsx` ke `shadcn/ui` (`Card`, `Button`, `Badge`, `Table`, `Input`, `Separator`, `Alert`, `Dialog` via `ConfirmDialog`).
-- [ ] Migrasikan `src/components/admin/AdminDashboard.tsx` (memakai `shadcn/ui` `Tabs`), `StockAdjustmentForm.tsx`, `ProductPriceForm.tsx`, `CreateProductForm.tsx`, dan `SalesReportSection.tsx` ke `shadcn/ui` (`Card`, `Button`, `Input`, `Label`, `Checkbox`, `Table`, `Badge`, `Alert`, `Separator`).
-- [ ] Perbarui `docs/DESIGN-SYSTEM.md` (menambahkan dokumentasi komponen `shadcn/ui`, pemetaan token CSS variables Lamonte, alasan ikon R-04, serta pola Mobile Dock & Auto-Hide Header).
-- [ ] Jalankan verifikasi menyeluruh: `bun run test -- --run`, `bunx tsc --noEmit`, `bun run build`, dan jalankan **Full `antislop` Delivery Gate** (Blok 1–4) beserta checklist pengujian manual browser untuk Kenzo.
+- [x] Migrasikan `src/components/orders/OrderList.tsx`, `OrderDetailView.tsx`, `OrderCountdown.tsx`, dan `OrderChatPanel.tsx` ke `shadcn/ui` (`Card`, `Button`, `Badge`, `Table`, `Input`, `Separator`, `Alert`, `Dialog` via `ConfirmDialog`).
+- [x] Migrasikan `src/components/admin/AdminDashboard.tsx` (memakai `shadcn/ui` `Tabs`), `StockAdjustmentForm.tsx`, `ProductPriceForm.tsx`, `CreateProductForm.tsx`, dan `SalesReportSection.tsx` ke `shadcn/ui` (`Card`, `Button`, `Input`, `Label`, `Checkbox`, `Table`, `Badge`, `Alert`, `Separator`).
+- [x] Perbarui `docs/DESIGN-SYSTEM.md` (menambahkan dokumentasi komponen `shadcn/ui`, pemetaan token CSS variables Lamonte, alasan ikon R-04, serta pola Mobile Dock & Auto-Hide Header).
+- [x] Jalankan verifikasi menyeluruh: `bun run test -- --run`, `bunx tsc --noEmit`, `bun run build`, dan jalankan **Full `antislop` Delivery Gate** (Blok 1–4) beserta checklist pengujian manual browser untuk Kenzo.
 
 ---
 
@@ -126,10 +126,10 @@ flowchart TD
 
 ## 5. Definition of Done (Global)
 
-- [ ] Astro Dev Toolbar bawaan nonaktif (`devToolbar: { enabled: false }`).
-- [ ] Mobile (`< md`) menampilkan bottom dock navigation berbasis ikon ala e-commerce dengan tap target `>= 44px` dan tanpa konten tertutup.
-- [ ] Tablet/Laptop/PC (`md:` ke atas) menampilkan auto-hide header on scroll (hilang ke atas saat scroll turun, muncul ke bawah saat scroll naik) dan ikon keranjang di dekat `<AuthStatus />`.
-- [ ] Section Rekomendasi Produk Terlaris di Beranda tersusun vertikal ke bawah pada layar mobile/sempit (bukan carousel horizontal).
-- [ ] Seluruh komponen utama (Button, Card, Badge, Input, Label, Textarea, Checkbox, Tabs, Dialog, Popover, Sonner Toast, Table, Alert, Separator, Pagination) menggunakan `shadcn/ui` bertema kuning-hijau Lamonte.
-- [ ] Seluruh halaman lulus Full `antislop` Delivery Gate (R-01 s.d. R-40, C-1 s.d. C-5), `bun run test -- --run`, `bunx tsc --noEmit`, dan `bun run build` **PASS**.
-- [ ] Dokumentasi `docs/DESIGN-SYSTEM.md`, `docs/PROJECT-STRUCTURE.md`, `.changelog/`, dan `laporan.md` sinkron.
+- [x] Astro Dev Toolbar bawaan nonaktif (`devToolbar: { enabled: false }`).
+- [x] Mobile (`< md`) menampilkan bottom dock navigation berbasis ikon ala e-commerce dengan tap target `>= 44px` dan tanpa konten tertutup.
+- [x] Tablet/Laptop/PC (`md:` ke atas) menampilkan auto-hide header on scroll (hilang ke atas saat scroll turun, muncul ke bawah saat scroll naik) dan ikon keranjang di dekat `<AuthStatus />`.
+- [x] Section Rekomendasi Produk Terlaris di Beranda tersusun vertikal ke bawah pada layar mobile/sempit (bukan carousel horizontal).
+- [x] Seluruh komponen utama (Button, Card, Badge, Input, Label, Textarea, Checkbox, Tabs, Dialog, Popover, Sonner Toast, Table, Alert, Separator, Pagination) menggunakan `shadcn/ui` bertema kuning-hijau Lamonte.
+- [x] Seluruh halaman lulus Full `antislop` Delivery Gate (R-01 s.d. R-40, C-1 s.d. C-5), `bun run test -- --run`, `bunx tsc --noEmit`, dan `bun run build` **PASS**.
+- [x] Dokumentasi `docs/DESIGN-SYSTEM.md`, `docs/PROJECT-STRUCTURE.md`, `.changelog/`, dan `laporan.md` sinkron.

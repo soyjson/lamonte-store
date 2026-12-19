@@ -1,6 +1,24 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Alert from "../ui/Alert";
+import { Button } from "../ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../ui/card";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
 import { ApiError } from "../../lib/api";
 import { salesReportQueryOptions } from "../../lib/admin-query";
 import {
@@ -82,88 +100,89 @@ export default function SalesReportSection({
 
   return (
     <div className="space-y-6">
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs"
-      >
-        <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-end">
-          <div className="w-full sm:w-auto">
-            <label
-              htmlFor="report-from"
-              className="mb-1 block text-xs font-medium text-neutral-700"
+      <Card className="p-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-end">
+            <div className="w-full space-y-1 sm:w-auto">
+              <Label htmlFor="report-from" className="text-xs text-ink-muted">
+                Dari Tanggal (UTC)
+              </Label>
+              <Input
+                id="report-from"
+                type="date"
+                value={fromInput}
+                onChange={(e) => setFromInput(e.target.value)}
+                className="w-full sm:w-auto"
+              />
+            </div>
+
+            <div className="w-full space-y-1 sm:w-auto">
+              <Label htmlFor="report-to" className="text-xs text-ink-muted">
+                Sampai Tanggal (UTC)
+              </Label>
+              <Input
+                id="report-to"
+                type="date"
+                value={toInput}
+                onChange={(e) => setToInput(e.target.value)}
+                className="w-full sm:w-auto"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              disabled={isFetching}
+              className="w-full sm:w-auto"
             >
-              Dari Tanggal (UTC)
-            </label>
-            <input
-              id="report-from"
-              type="date"
-              value={fromInput}
-              onChange={(e) => setFromInput(e.target.value)}
-              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm sm:w-auto sm:py-1.5"
-            />
+              {isFetching ? "Memuat…" : "Terapkan"}
+            </Button>
           </div>
 
-          <div className="w-full sm:w-auto">
-            <label
-              htmlFor="report-to"
-              className="mb-1 block text-xs font-medium text-neutral-700"
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-ink-muted">Preset cepat:</span>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => handlePreset(7)}
             >
-              Sampai Tanggal (UTC)
-            </label>
-            <input
-              id="report-to"
-              type="date"
-              value={toInput}
-              onChange={(e) => setToInput(e.target.value)}
-              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm sm:w-auto sm:py-1.5"
-            />
+              7 Hari Terakhir
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => handlePreset(30)}
+            >
+              30 Hari Terakhir
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => handlePreset(null)}
+            >
+              Semua Waktu
+            </Button>
           </div>
-
-          <button
-            type="submit"
-            disabled={isFetching}
-            className="w-full rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark disabled:opacity-50 sm:w-auto sm:py-1.5"
-          >
-            {isFetching ? "Memuat…" : "Terapkan"}
-          </button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-neutral-500">Preset cepat:</span>
-          <button
-            type="button"
-            onClick={() => handlePreset(7)}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 font-medium hover:bg-neutral-100"
-          >
-            7 Hari Terakhir
-          </button>
-          <button
-            type="button"
-            onClick={() => handlePreset(30)}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 font-medium hover:bg-neutral-100"
-          >
-            30 Hari Terakhir
-          </button>
-          <button
-            type="button"
-            onClick={() => handlePreset(null)}
-            className="rounded border border-neutral-300 bg-white px-2.5 py-1 font-medium hover:bg-neutral-100"
-          >
-            Semua Waktu
-          </button>
-        </div>
-      </form>
+        </form>
+      </Card>
 
       {errorMessage ? (
-        <Alert variant="error" className="flex items-center justify-between gap-4">
+        <Alert
+          variant="error"
+          className="flex flex-wrap items-center justify-between gap-4"
+        >
           <span>{errorMessage}</span>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={() => void refetch()}
-            className="shrink-0 rounded border border-red-300 bg-white px-3 py-1 text-xs font-medium text-red-700"
+            className="shrink-0 border-red-300 bg-white text-red-700 hover:bg-red-50 hover:text-red-800"
           >
             Coba Lagi
-          </button>
+          </Button>
         </Alert>
       ) : null}
 
@@ -172,7 +191,7 @@ export default function SalesReportSection({
           {Array.from({ length: 3 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-24 animate-pulse rounded border border-neutral-200 bg-neutral-100"
+              className="h-24 animate-pulse rounded-xl border border-neutral-200 bg-neutral-100"
             />
           ))}
         </div>
@@ -182,7 +201,7 @@ export default function SalesReportSection({
             aria-label="Ringkasan KPI Penjualan"
             className="grid gap-4 sm:grid-cols-3"
           >
-            <div className="rounded-xl border border-brand-green-border bg-brand-green-soft/60 p-5">
+            <Card className="border-brand-green-border bg-brand-green-soft/60 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-green">
                 Total Pendapatan (Lunas)
               </p>
@@ -192,9 +211,9 @@ export default function SalesReportSection({
               <p className="mt-1 text-xs text-ink-muted">
                 Setelah diskon voucher, hanya pesanan berstatus lunas.
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-xl border border-brand-yellow-border bg-brand-yellow-soft p-5">
+            <Card className="border-brand-yellow-border bg-brand-yellow-soft p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-amber-900">
                 Total Pesanan Lunas
               </p>
@@ -204,9 +223,9 @@ export default function SalesReportSection({
               <p className="mt-1 text-xs text-ink-muted">
                 Difilter berdasarkan tanggal pembayaran.
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-xl border border-neutral-200 bg-white p-5">
+            <Card className="p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
                 Periode Aktif
               </p>
@@ -215,63 +234,65 @@ export default function SalesReportSection({
                   ? `${report.period.from ? formatDate(report.period.from) : "Awal"} - ${report.period.to ? formatDate(report.period.to) : "Sekarang"}`
                   : "Semua Waktu"}
               </p>
-            </div>
+            </Card>
           </section>
 
-          <section className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
-            <div className="border-b border-brand-green-border/70 bg-brand-green-soft/50 px-4 py-3">
-              <h2 className="text-sm font-bold text-ink">
+          <Card className="overflow-hidden">
+            <CardHeader className="border-b border-brand-green-border/70 bg-brand-green-soft/50 px-4 py-3">
+              <CardTitle className="text-sm font-bold text-ink">
                 Top 5 Produk Terlaris
-              </h2>
-              <p className="text-xs text-ink-muted">
+              </CardTitle>
+              <CardDescription className="text-xs">
                 Diurutkan berdasarkan kuantitas terjual; pendapatan produk
                 dihitung sebelum diskon voucher.
-              </p>
-            </div>
+              </CardDescription>
+            </CardHeader>
 
-            {report.topProducts.length === 0 ? (
-              <p className="p-6 text-center text-sm text-neutral-500">
-                Belum ada penjualan berstatus lunas pada periode ini.
-              </p>
-            ) : (
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-neutral-200 text-xs text-neutral-500">
-                    <th className="px-4 py-2 font-medium">#</th>
-                    <th className="px-4 py-2 font-medium">SKU</th>
-                    <th className="px-4 py-2 font-medium">Nama Produk</th>
-                    <th className="px-4 py-2 text-right font-medium">
-                      Qty Terjual
-                    </th>
-                    <th className="px-4 py-2 text-right font-medium">
-                      Pendapatan Produk
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-200">
-                  {report.topProducts.map((item, idx) => (
-                    <tr key={item.productId}>
-                      <td className="px-4 py-2.5 text-neutral-500 tabular-nums">
-                        {idx + 1}
-                      </td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-neutral-600">
-                        {item.sku}
-                      </td>
-                      <td className="px-4 py-2.5 font-medium text-neutral-900">
-                        {item.name}
-                      </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums">
-                        {item.quantitySold.toLocaleString("id-ID")}
-                      </td>
-                      <td className="px-4 py-2.5 text-right font-medium tabular-nums">
-                        {formatIdr(item.revenue)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </section>
+            <CardContent className="p-0">
+              {report.topProducts.length === 0 ? (
+                <p className="p-6 text-center text-sm text-ink-muted">
+                  Belum ada penjualan berstatus lunas pada periode ini.
+                </p>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow className="hover:bg-transparent">
+                      <TableHead className="px-4">#</TableHead>
+                      <TableHead className="px-4">SKU</TableHead>
+                      <TableHead className="px-4">Nama Produk</TableHead>
+                      <TableHead className="px-4 text-right">
+                        Qty Terjual
+                      </TableHead>
+                      <TableHead className="px-4 text-right">
+                        Pendapatan Produk
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {report.topProducts.map((item, idx) => (
+                      <TableRow key={item.productId}>
+                        <TableCell className="px-4 py-2.5 text-ink-muted tabular-nums">
+                          {idx + 1}
+                        </TableCell>
+                        <TableCell className="px-4 py-2.5 font-mono text-xs text-ink-muted">
+                          {item.sku}
+                        </TableCell>
+                        <TableCell className="px-4 py-2.5 font-semibold text-ink">
+                          {item.name}
+                        </TableCell>
+                        <TableCell className="px-4 py-2.5 text-right tabular-nums">
+                          {item.quantitySold.toLocaleString("id-ID")}
+                        </TableCell>
+                        <TableCell className="px-4 py-2.5 text-right font-semibold text-ink tabular-nums">
+                          {formatIdr(item.revenue)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
         </>
       ) : null}
     </div>

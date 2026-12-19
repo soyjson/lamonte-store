@@ -1,3 +1,6 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "./button";
+
 interface PaginationProps {
   page: number;
   totalPages: number;
@@ -23,28 +26,34 @@ export default function Pagination({
       aria-label="Navigasi halaman"
       className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-4 text-sm"
     >
-      <p className="text-neutral-600 tabular-nums">
-        Halaman <span className="font-medium text-neutral-900">{page}</span> dari{" "}
-        <span className="font-medium text-neutral-900">{totalPages}</span> ({total}{" "}
+      <p className="text-ink-muted tabular-nums">
+        Halaman <span className="font-semibold text-ink">{page}</span> dari{" "}
+        <span className="font-semibold text-ink">{totalPages}</span> ({total}{" "}
         item)
       </p>
       <div className="flex items-center gap-2">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="sm"
           disabled={!canPrev}
           onClick={() => onPageChange(page - 1)}
-          className="rounded border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-10 sm:min-h-9"
         >
-          Sebelumnya
-        </button>
-        <button
+          <ChevronLeft className="size-4" aria-hidden="true" />
+          <span>Sebelumnya</span>
+        </Button>
+        <Button
           type="button"
+          variant="outline"
+          size="sm"
           disabled={!canNext}
           onClick={() => onPageChange(page + 1)}
-          className="rounded border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-10 sm:min-h-9"
         >
-          Berikutnya
-        </button>
+          <span>Berikutnya</span>
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </Button>
       </div>
     </nav>
   );

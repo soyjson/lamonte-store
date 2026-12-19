@@ -1,43 +1,50 @@
 # Laporan Progres Pengembangan — Lamonte Frontend Pretest
 
 ## Ringkasan Status Proyek
-- **Status Saat Ini:** `COMPLETED ✅` (Approved 2026-12-18 16:40 WIB — Fase 0–2 `PLANSHADCNUIUX` tuntas & siap commit sebelum lanjut ke Fase 3)
-- **Plan Aktif:** [docs/plans/PLANSHADCNUIUX.md](docs/plans/PLANSHADCNUIUX.md) (`IN PROGRESS` — Mode `BERTAHAP`, Fase 0–2 selesai & disetujui; siap lanjut ke Fase 3)
+- **Status Saat Ini:** `COMPLETED ✅` (Seluruh fase `PLANSHADCNUIUX` & `PLANLAMONAORDERS` disetujui pada `2026-12-19 15:08 WIB`)
+- **Plan Terakhir:** [docs/plans/PLANLAMONAORDERS.md](docs/plans/PLANLAMONAORDERS.md) (`COMPLETED`) & [docs/plans/PLANSHADCNUIUX.md](docs/plans/PLANSHADCNUIUX.md) (`COMPLETED`)
 - **Tech Stack Terkunci:** Astro 7 (SSR `@astrojs/vercel`), React 19, Tailwind CSS v4, TanStack Query v5, Nanostores, React Hook Form + Zod v4, Vitest, Bun
 
 ## Log Checkpoint Terbaru
 
-### 2026-12-18 16:30 WIB — Fase 2 `PLANSHADCNUIUX`: Beranda Grid Vertikal, Login, Sonner Mobile & Dock Panel Akun (`COMPLETED ✅` — Approved 2026-12-18 16:40 WIB)
-- **Ringkasan:** Mengembalikan Rekomendasi Terpilih di `index.astro` menjadi grid vertikal di mobile, memigrasikan Beranda & Login ke `shadcn/ui`, animasi Sonner turun/naik di mobile (`< 768px`), serta memindahkan `<AuthStatus />` mobile ke item **Akun** (`User` icon) di `MobileDockNav` dengan panel di antara header & dock (tanpa header/close internal, **Keluar** berupa item menu teks seperti **Pesanan**, menutup saat klik menu lain).
-- **Verifikasi:** `bun run test -- --run` (`PASS` 44/44), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
-- **Tindakan Berikutnya:** Commit & push perubahan Fase 0–2 oleh Kenzo, lalu lanjut ke Fase 3 (Katalog, Detail Produk, & Keranjang/Checkout `shadcn/ui`).
-- **Changelog:** [.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md](.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md)
+### 2026-12-19 15:00 WIB — Fase 3 `PLANLAMONAORDERS`: Widget Live Chat Global Lamona (RAG) & Pembersihan Chat Lama (`COMPLETED ✅` — Approved 2026-12-19 15:08 WIB)
+- **Ringkasan:** Membangun live chat global **Lamona** (`LamonaChatWidget.tsx` + 2 unit test) pada tombol kanan bawah seluruh halaman via `Layout.astro` (tampilan layar penuh bergaya chat di mobile `< md` dengan tombol kembali & input menempel bawah + placeholder truncate, serta panel kanan bawah di `md+`; quick-prompt chips, link rujukan produk, `sessionStorage`), menghapus modul chat per-pesanan lama (`OrderChatPanel.tsx`, `chat-query.ts`, `chat-ws.ts`, `chat-ws.test.ts`), serta menyelaraskan `docs/PROJECT-STRUCTURE.md` & `docs/DESIGN-SYSTEM.md`.
+- **Verifikasi:** `bun run test -- --run` (`PASS` 49/49), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`), audit `antislop` (`SLOP_COUNT=0`).
+- **Tindakan Berikutnya:** Siap commit & push oleh Kenzo.
+- **Changelog:** [.changelog/2026-12-19_lamona-orders-fase-3-widget-cleanup.md](.changelog/2026-12-19_lamona-orders-fase-3-widget-cleanup.md)
 
-### 2026-12-18 15:50 WIB — Fase 1 `PLANSHADCNUIUX`: Mobile Bottom Dock, Scroll Header Lintas Layar & Icon Keranjang (`COMPLETED ✅` — Approved 2026-12-18 15:56 WIB)
-- **Ringkasan:** Membangun `MobileDockNav.tsx` (`< md` + 2 test), `CartIconButton.tsx` (dekat `<AuthStatus />` `md+`), migrasi `UserMenuPopover` ke `shadcn/ui` `Popover`, serta menyamakan perilaku scroll header (promo bar hanya di puncak, hilang 1:1 ikut scroll turun, animasi hanya saat muncul naik) di mobile + desktop dengan logo Lamonte tepat di tengah pada mobile.
-- **Verifikasi:** `bun run test -- --run` (`PASS` 43/43), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
-- **Changelog:** [.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md](.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md)
+### 2026-12-19 14:29 WIB — Fase 2 `PLANLAMONAORDERS`: Backend RAG Engine & Endpoint Chatbot Lamona (`COMPLETED ✅` — Approved 2026-12-19 14:32 WIB)
+- **Ringkasan:** Membangun `lamona-kb.ts`, `lamona-rag.ts` (live PostgreSQL retrieval produk/tier/voucher + KB Lamonte, lexical/intent scoring, Google Gemini API via `x-goog-api-key` + fallback lokal grounded), endpoint publik `POST /api/assistant/chat` dengan Zod & rate limiting, pembaruan `.env.example`, serta 6 unit test backend.
+- **Verifikasi:** Backend `bun test` (`PASS` 31 pass / 0 fail) & `bun run typecheck` (`PASS`).
+- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 2 sebelum melanjutkan ke Fase 3 (Widget Floating Live Chat Lamona kanan bawah semua halaman & pembersihan chat pesanan lama).
+- **Changelog:** [.changelog/2026-12-19_lamona-orders-fase-2-rag-backend.md](.changelog/2026-12-19_lamona-orders-fase-2-rag-backend.md)
 
-### 2026-12-18 15:13 WIB — Fase 0 `PLANSHADCNUIUX`: Fondasi `shadcn/ui`, Sonner (`top-right`), Dialog, & DevToolbar Off (`COMPLETED ✅` — Approved 2026-12-18 15:21 WIB)
-- **Ringkasan:** Menonaktifkan Astro Dev Toolbar, memasang 13 primitif `shadcn/ui` bertema Lamonte, memigrasikan `Toaster` ke Sonner `top-right` (slide masuk/keluar dari kanan + tombol close di dalam toast) dan `ConfirmDialog` ke Radix `Dialog`, serta mengganti toast sukses **Tambah ke Keranjang** dengan tombol **Lihat Keranjang** di bawahnya.
-- **Verifikasi:** `bun run test -- --run` (`PASS` 43/43), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
-- **Changelog:** [.changelog/2026-12-18_shadcn-ui-fase-0-fondasi.md](.changelog/2026-12-18_shadcn-ui-fase-0-fondasi.md)
+### 2026-12-19 14:22 WIB — Fase 1 `PLANLAMONAORDERS`: Tab `/orders`, Route `/orders/[order_number]` & Hak Akses Pembayaran (`COMPLETED ✅` — Approved 2026-12-19 14:27 WIB)
+- **Ringkasan:** Menghilangkan ring/outline klik pada tab `/orders`, memigrasikan rute `/orders/[id]` → `/orders/[order_number]` (backend + frontend), menambahkan `POST /api/orders/:id/pay` + mengunci aksi bayar & batal khusus pemilik pesanan (admin non-pemilik read-only tanpa tombol/countdown), mengalihkan otomatis non-pemilik (`403`) kembali ke `/orders`, menghapus `<OrderChatPanel />` dari halaman detail pesanan, serta menambah unit test backend & frontend.
+- **Verifikasi:** Backend `bun test` (`PASS` 25 pass / 0 fail) & `typecheck` (`PASS`); Frontend `vitest` (`PASS` 52/52), `tsc --noEmit` (`PASS`), `astro build` (`PASS`).
+- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 1 sebelum melanjutkan ke Fase 2 (Backend RAG Engine & Endpoint Chatbot Lamona).
+- **Changelog:** [.changelog/2026-12-19_lamona-orders-fase-1-route-access.md](.changelog/2026-12-19_lamona-orders-fase-1-route-access.md)
 
-### 2026-12-18 14:23 WIB — Instalasi & Penerapan Skill `antislop` (Global + Project) (`COMPLETED ✅` — Approved 2026-12-18 14:25 WIB)
-- **Ringkasan:** Instalasi `antislop` (`v4.1.1`) di global dan project (`.agents/skills/antislop/` + `skills-lock.json`) + penyempurnaan UI proyek: base `cursor: pointer`/`not-allowed`, `:focus-visible`, `prefers-reduced-motion`, dimensi `width`/`height` logo `350×92` (anti-CLS), pembersihan glow orb `blur-3xl`, eyebrow pill, panah CTA dekoratif, serta Design Read + Dial (`ENERGY 2 / RHYTHM 2 / MOTION 1`) di `docs/DESIGN-SYSTEM.md` & `AGENTS.md`.
-- **Verifikasi:** `bun run test -- --run` (`PASS` 43/43), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
-- **Tindakan Berikutnya:** Siap commit & push ke Vercel oleh Kenzo.
-- **Changelog:** [.changelog/2026-12-18_antislop-ui-refinement.md](.changelog/2026-12-18_antislop-ui-refinement.md)
+### 2026-12-19 11:01 WIB — Fase 4 `PLANSHADCNUIUX`: Redesign Orders, Live Chat, Admin Panel & Design System (`COMPLETED ✅` — Approved 2026-12-19 15:08 WIB)
+- **Ringkasan:** Memigrasikan halaman & komponen Pesanan (`OrderList` dengan `Tabs`, `OrderCountdown` dengan `Alert`+`Badge`, `OrderDetailView` dengan `Card`+`Table`+`Separator`, `OrderChatPanel` dengan `Card`+`Textarea`+`Button`, serta `orders/index.astro` & `orders/[id].astro` tanpa panah dekoratif), seluruh Panel Admin (`AdminDashboard` dengan `Tabs`, `StockAdjustmentForm`, `ProductPriceForm`, `CreateProductForm` dengan Radix `Checkbox`, `SalesReportSection` dengan `Card`+`Table`), serta menyelaraskan `docs/DESIGN-SYSTEM.md`.
+- **Verifikasi:** `bun run test -- --run` (`PASS` 50/50), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`), audit `antislop` `—`/`←`/`→` (`PASS` 0 temuan).
+- **Tindakan Berikutnya:** Menunggu persetujuan akhir Kenzo untuk Fase 4 & penutupan `PLANSHADCNUIUX`.
+- **Changelog:** [.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md](.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md)
 
-### 2026-12-18 00:34 WIB — Konfigurasi Deployment Vercel (`@astrojs/vercel`) (`COMPLETED ✅` — Approved 2026-12-18 00:53 WIB)
-- **Ringkasan:** Migrasi adapter ke `@astrojs/vercel@12.0.2` (`maxDuration: 30`), `engines.node: "24.x"`, penambahan `vercel.json` (Bun + security headers), `.vercel/` di `.gitignore`, dukungan `PUBLIC_WS_URL` di `chat-ws.ts`, serta panduan deploy di `README.md`.
-- **Verifikasi:** `bun run test -- --run` (`PASS` 43/43), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS` — `.vercel/output` Build Output API v3 terverifikasi).
-- **Tindakan Berikutnya:** Siap commit & deploy ke Vercel oleh Kenzo.
-- **Changelog:** [.changelog/2026-12-18_vercel-deployment-config.md](.changelog/2026-12-18_vercel-deployment-config.md)
+### 2026-12-19 10:52 WIB — Fase 3 `PLANSHADCNUIUX`: Redesign Katalog, Detail Produk (Drawer/Sheet & Pesan Sekarang), QuantityStepper, Keranjang & Format `Rp{price}` (`COMPLETED ✅` — Approved 2026-12-19 10:54 WIB)
+- **Ringkasan:** Memigrasikan Katalog (`shadcn/ui` `Select`), Detail Produk (`PriceTierTable` tanpa kolom Status + badge **Diterapkan**, tombol **Pesan Sekarang**, `Drawer` mobile/tab & `Sheet` desktop **"Berhasil ditambahkan"**), `QuantityStepper` reusable, `/cart` (ikon hapus `size-5` sejajar stepper qty di kanan bawah di bawah harga, seleksi checkbox per item & **Pilih Semua**, **"Ringkasan Belanja"** tanpa deskripsi server & textarea alamat, tombol **"Lanjut ke Pembayaran"**), serta format harga `Rp{price}` tanpa spasi di seluruh halaman.
+- **Verifikasi:** `bun run test -- --run` (`PASS` 50/50), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
+- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 3 sebelum melanjutkan ke Fase 4 (Orders, Live Chat, Admin Panel, & Full Delivery Gate).
+- **Changelog:** [.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md](.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md)
 
 ## Arsip Checkpoint Terdahulu
 | Milestone / Fitur | Tanggal | Ringkasan | Changelog |
 | :--- | :---: | :--- | :--- |
+| Fase 2 `PLANSHADCNUIUX`: Beranda Grid Vertikal, Login, Sonner Mobile & Dock Panel Akun (`COMPLETED ✅`) | 2026-12-18 | Grid vertikal terlaris di mobile, migrasi Beranda & Login ke `shadcn/ui`, Sonner mobile turun/naik, & panel Akun di `MobileDockNav`. | [.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md](.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md) |
+| Fase 1 `PLANSHADCNUIUX`: Mobile Bottom Dock, Scroll Header & Icon Keranjang (`COMPLETED ✅`) | 2026-12-18 | `MobileDockNav.tsx`, `CartIconButton.tsx`, `UserMenuPopover` Radix, & scroll header lintas layar (logo tengah di mobile). | [.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md](.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md) |
+| Fase 0 `PLANSHADCNUIUX`: Fondasi `shadcn/ui`, Sonner, Dialog, & DevToolbar Off (`COMPLETED ✅`) | 2026-12-18 | Menonaktifkan Astro Dev Toolbar, memasang 13 primitif `shadcn/ui` bertema Lamonte, Sonner `top-right`, & `ConfirmDialog` Radix. | [.changelog/2026-12-18_shadcn-ui-fase-0-fondasi.md](.changelog/2026-12-18_shadcn-ui-fase-0-fondasi.md) |
+| Instalasi & Penerapan Skill `antislop` (Global + Project) (`COMPLETED ✅`) | 2026-12-18 | Instalasi `antislop` (`v4.1.1`), penyempurnaan base CSS (`cursor`, `:focus-visible`, `prefers-reduced-motion`), dimensi logo `350×92`, & Design Read (`ENERGY 2 / RHYTHM 2 / MOTION 1`). | [.changelog/2026-12-18_antislop-ui-refinement.md](.changelog/2026-12-18_antislop-ui-refinement.md) |
+| Konfigurasi Deployment Vercel (`@astrojs/vercel`) (`COMPLETED ✅`) | 2026-12-18 | Migrasi ke `@astrojs/vercel@12.0.2` (`maxDuration: 30`), `engines.node: "24.x"`, `vercel.json`, `.vercel/` di `.gitignore`, & `PUBLIC_WS_URL`. | [.changelog/2026-12-18_vercel-deployment-config.md](.changelog/2026-12-18_vercel-deployment-config.md) |
 | Perluasan `.gitignore` & Sanitasi Secret `.env.example` (`COMPLETED ✅`) | 2026-12-17 | Aturan `.gitignore` (`.env`, `.env.*`, `!.env.example`) & penggantian credential Google OAuth di `.env.example` menjadi placeholder aman. | [.changelog/2026-12-17_gitignore-env.md](.changelog/2026-12-17_gitignore-env.md) |
 | Pembaruan README.md Proyek (`COMPLETED ✅`) | 2026-12-17 | Dokumentasi lengkap proyek Lamonte Frontend Pretest (fitur, tech stack, env vars aman, perintah, rute SSR/BFF, & pengujian). | [.changelog/2026-12-17_project-readme.md](.changelog/2026-12-17_project-readme.md) |
 | Branding Lamonte, Home Storefront, Mobile Menu, User Popover & Google OAuth (`COMPLETED ✅`) | 2026-12-17 | Logo `/lamonte-logo.jpeg`, `@theme` kuning-hijau, Home storefront, `MobileNavMenu`, `UserMenuPopover`, checkbox sandi, & Google OAuth 2.0 PKCE (43 test lulus). | [.changelog/2026-12-17_google-oauth-and-login-ux.md](.changelog/2026-12-17_google-oauth-and-login-ux.md) |

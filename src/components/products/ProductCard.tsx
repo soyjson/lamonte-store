@@ -1,6 +1,9 @@
 import type { Product } from "../../types/api";
 import { formatIdr } from "../../lib/format";
 import { canPurchaseProduct, getLowestUnitPrice } from "../../lib/pricing";
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
 import { StatusBadge } from "../ui/StatusBadge";
 
 interface ProductCardProps {
@@ -14,7 +17,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const href = `/products/${encodeURIComponent(product.slug)}`;
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all hover:border-brand-green/60 hover:shadow-sm">
+    <Card className="flex flex-col justify-between overflow-hidden transition-all hover:border-brand-green/60 hover:shadow-sm">
       <div>
         <div
           className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${
@@ -58,22 +61,25 @@ export default function ProductCard({ product }: ProductCardProps) {
             {formatIdr(product.basePrice)}
           </p>
           {hasWholesaleDiscount ? (
-            <p className="mt-0.5 inline-flex rounded bg-brand-green-soft px-2 py-0.5 text-xs font-semibold text-brand-green tabular-nums">
-              Grosir mulai {formatIdr(lowestPrice)}
+            <p className="mt-1">
+              <Badge
+                variant="greenSoft"
+                className="rounded-md border-transparent px-2 text-xs tabular-nums"
+              >
+                Grosir mulai {formatIdr(lowestPrice)}
+              </Badge>
             </p>
           ) : null}
           <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
-            Minimal pembelian: <strong className="text-ink">{product.minOrderQty}</strong>
+            Minimal pembelian:{" "}
+            <strong className="text-ink">{product.minOrderQty}</strong>
           </p>
         </div>
 
-        <a
-          href={href}
-          className="block w-full rounded-lg bg-brand-green px-3 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark"
-        >
-          Lihat Detail
-        </a>
+        <Button asChild className="w-full">
+          <a href={href}>Lihat Detail</a>
+        </Button>
       </div>
-    </article>
+    </Card>
   );
 }

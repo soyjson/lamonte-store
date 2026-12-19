@@ -3,12 +3,11 @@ import type { CheckoutItem, CheckoutRequest } from "../types/api";
 
 export const VOUCHER_CODE_REGEX = /^[A-Za-z0-9_-]{3,32}$/;
 
+/** Alamat default sementara hingga fitur pengelolaan alamat di halaman Akun tersedia. */
+export const DEFAULT_ACCOUNT_SHIPPING_ADDRESS =
+  "Alamat pengiriman diatur melalui halaman akun";
+
 export const checkoutFormSchema = z.object({
-  shippingAddress: z
-    .string({ error: "Alamat pengiriman wajib diisi" })
-    .trim()
-    .min(5, { error: "Alamat pengiriman minimal 5 karakter" })
-    .max(500, { error: "Alamat pengiriman maksimal 500 karakter" }),
   voucherCode: z
     .string()
     .trim()
@@ -32,6 +31,7 @@ export type CheckoutFormValues = z.infer<typeof checkoutFormSchema>;
 export function buildCheckoutPayload(
   values: CheckoutFormValues,
   items: ReadonlyArray<{ productId: number; quantity: number }>,
+  shippingAddress: string = DEFAULT_ACCOUNT_SHIPPING_ADDRESS,
 ): CheckoutRequest {
   const sanitizedItems: CheckoutItem[] = items.map((item) => ({
     productId: item.productId,
@@ -40,9 +40,11 @@ export function buildCheckoutPayload(
 
   const normalizedVoucher = values.voucherCode.trim().toUpperCase();
   const normalizedAffiliate = values.affiliateCode.trim().toUpperCase();
+  const normalizedAddress =
+    shippingAddress.trim() || DEFAULT_ACCOUNT_SHIPPING_ADDRESS;
 
   const payload: CheckoutRequest = {
-    shippingAddress: values.shippingAddress.trim(),
+    shippingAddress: normalizedAddress,
     items: sanitizedItems,
   };
 

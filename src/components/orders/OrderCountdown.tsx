@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { Clock } from "lucide-react";
+import Alert from "../ui/Alert";
+import { Badge } from "../ui/badge";
 import type { ISODateString } from "../../types/api";
 import { formatDateTime } from "../../lib/format";
 
@@ -37,30 +40,30 @@ export default function OrderCountdown({ expiresAt }: OrderCountdownProps) {
   const isExpired = remainingMs !== null && remainingMs <= 0;
 
   return (
-    <div
-      className={`rounded border p-3 text-sm ${
-        isExpired
-          ? "border-neutral-200 bg-neutral-50 text-neutral-700"
-          : "border-amber-200 bg-amber-50 text-amber-800"
-      }`}
-    >
+    <Alert variant={isExpired ? "info" : "warning"}>
       {isExpired ? (
-        <p className="font-medium">
-          Batas waktu pembayaran telah berakhir ({formatDateTime(expiresAt)}).
-        </p>
+        <div className="flex items-center gap-2">
+          <Clock className="size-4 shrink-0" aria-hidden="true" />
+          <p className="font-medium">
+            Batas waktu pembayaran telah berakhir ({formatDateTime(expiresAt)}).
+          </p>
+        </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span>
-            Selesaikan pembayaran sebelum{" "}
-            <strong>{formatDateTime(expiresAt)}</strong>
+          <span className="flex items-center gap-2">
+            <Clock className="size-4 shrink-0" aria-hidden="true" />
+            <span>
+              Selesaikan pembayaran sebelum{" "}
+              <strong>{formatDateTime(expiresAt)}</strong>
+            </span>
           </span>
           {remainingMs !== null ? (
-            <span className="rounded bg-amber-100 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums">
+            <Badge variant="yellow" className="font-mono tabular-nums">
               Sisa {formatDuration(remainingMs)}
-            </span>
+            </Badge>
           ) : null}
         </div>
       )}
-    </div>
+    </Alert>
   );
 }
