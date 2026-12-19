@@ -77,6 +77,7 @@ function saveStoredMessages(messages: readonly UiChatMessage[]): void {
 
 export default function LamonaChatWidget() {
   const [open, setOpen] = useState(false);
+  const [showMobileLabel, setShowMobileLabel] = useState(true);
   const [messages, setMessages] = useState<UiChatMessage[]>([WELCOME_MESSAGE]);
   const [hydrated, setHydrated] = useState(false);
   const [draft, setDraft] = useState("");
@@ -113,6 +114,21 @@ export default function LamonaChatWidget() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  // Di mobile, tampilkan label "Tanya Lamona" saat halaman dimuat lalu sembunyikan setelah 5 detik atau saat halaman di-scroll
+  useEffect(() => {
+    if (!showMobileLabel || typeof window === "undefined") return;
+
+    const hide = () => setShowMobileLabel(false);
+    const timer = window.setTimeout(hide, 5_000);
+    const onScroll = () => hide();
+
+    window.addEventListener("scroll", onScroll, { passive: true, once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [showMobileLabel]);
 
   // Kunci scroll halaman di belakang saat tampilan chat layar penuh aktif di mobile (< 768px)
   useEffect(() => {
@@ -231,9 +247,14 @@ export default function LamonaChatWidget() {
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </Button>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green text-white">
-                <MessageCircle className="size-4" aria-hidden="true" />
-              </span>
+              <img
+                src="/lamona.png"
+                alt="Profil Lamona"
+                width={36}
+                height={36}
+                draggable={false}
+                className="h-9 w-9 shrink-0 rounded-full border border-brand-yellow-border bg-white object-contain p-0.5"
+              />
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-bold text-ink">Lamona</h2>
                 <p className="truncate text-[11px] text-ink-muted">
@@ -281,7 +302,7 @@ export default function LamonaChatWidget() {
                   className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap wrap-break-word ${
                       isUser
                         ? "rounded-br-sm bg-brand-green text-white"
                         : msg.isError
@@ -399,16 +420,28 @@ export default function LamonaChatWidget() {
           size="lg"
           aria-label={open ? "Tutup chat Lamona" : "Buka chat Lamona"}
           aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
-          className="h-12 rounded-full px-4 shadow-lg"
+          data-mobile-label={showMobileLabel ? "visible" : "hidden"}
+          onClick={() => {
+            setShowMobileLabel(false);
+            setOpen((prev) => !prev);
+          }}
+          className="h-12 gap-0 rounded-full px-3.5 py-0 shadow-lg md:px-4"
         >
           {open ? (
-            <X className="size-5" aria-hidden="true" />
+            <X className="size-5 shrink-0" aria-hidden="true" />
           ) : (
-            <MessageCircle className="size-5" aria-hidden="true" />
+            <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
           )}
-          <span className="hidden text-sm font-semibold sm:inline">
-            {open ? "Tutup" : "Tanya Lamona"}
+          <span
+            className={`inline-grid transition-[grid-template-columns,margin,opacity] duration-300 ease-out md:ml-2 md:grid-cols-[1fr] md:opacity-100 ${
+              showMobileLabel
+                ? "ml-2 grid-cols-[1fr] opacity-100"
+                : "ml-0 grid-cols-[0fr] opacity-0"
+            }`}
+          >
+            <span className="overflow-hidden text-sm font-semibold whitespace-nowrap">
+              {open ? "Tutup" : "Tanya Lamona"}
+            </span>
           </span>
         </Button>
       </div>

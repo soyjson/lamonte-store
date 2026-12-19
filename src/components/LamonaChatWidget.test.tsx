@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -17,6 +18,7 @@ describe("LamonaChatWidget", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     cleanup();
   });
@@ -54,6 +56,10 @@ describe("LamonaChatWidget", () => {
     expect(chatPanel.className).toContain("fixed inset-0");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByText("Lamona")).toBeInTheDocument();
+    expect(screen.getByAltText("Profil Lamona")).toHaveAttribute(
+      "src",
+      "/favicon.svg",
+    );
 
     // Kirim pertanyaan via input + tombol Kirim
     const input = screen.getByLabelText("Tulis pertanyaan untuk Lamona");
@@ -93,5 +99,34 @@ describe("LamonaChatWidget", () => {
     expect(
       screen.queryByRole("region", { name: "Live Chat Lamona" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("menampilkan teks Tanya Lamona saat dimuat di mobile lalu menyembunyikannya setelah 5 detik", () => {
+    vi.useFakeTimers();
+    render(<LamonaChatWidget />);
+
+    const launcher = screen.getByRole("button", { name: "Buka chat Lamona" });
+    expect(launcher).toHaveAttribute("data-mobile-label", "visible");
+    expect(screen.getByText("Tanya Lamona")).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(4999);
+    });
+    expect(launcher).toHaveAttribute("data-mobile-label", "visible");
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(launcher).toHaveAttribute("data-mobile-label", "hidden");
+  });
+
+  it("langsung menyembunyikan teks Tanya Lamona di mobile ketika halaman di-scroll", () => {
+    render(<LamonaChatWidget />);
+
+    const launcher = screen.getByRole("button", { name: "Buka chat Lamona" });
+    expect(launcher).toHaveAttribute("data-mobile-label", "visible");
+
+    fireEvent.scroll(window);
+    expect(launcher).toHaveAttribute("data-mobile-label", "hidden");
   });
 });

@@ -1,11 +1,17 @@
 # Laporan Progres Pengembangan — Lamonte Frontend Pretest
 
 ## Ringkasan Status Proyek
-- **Status Saat Ini:** `COMPLETED ✅` (Seluruh fase `PLANSHADCNUIUX` & `PLANLAMONAORDERS` disetujui pada `2026-12-19 15:08 WIB`)
+- **Status Saat Ini:** `COMPLETED ✅` (Penyempurnaan Widget Live Chat Lamona disetujui pada `2026-12-19 15:43 WIB`)
 - **Plan Terakhir:** [docs/plans/PLANLAMONAORDERS.md](docs/plans/PLANLAMONAORDERS.md) (`COMPLETED`) & [docs/plans/PLANSHADCNUIUX.md](docs/plans/PLANSHADCNUIUX.md) (`COMPLETED`)
 - **Tech Stack Terkunci:** Astro 7 (SSR `@astrojs/vercel`), React 19, Tailwind CSS v4, TanStack Query v5, Nanostores, React Hook Form + Zod v4, Vitest, Bun
 
 ## Log Checkpoint Terbaru
+
+### 2026-12-19 15:32 WIB — Penyempurnaan Widget Live Chat Lamona (Auto-Hide Label Mobile & Foto Profil `/favicon.svg`) (`COMPLETED ✅` — Approved 2026-12-19 15:43 WIB)
+- **Ringkasan:** Menampilkan teks **"Tanya Lamona"** pada tombol floating mobile (`< md`) saat halaman selesai dimuat lalu menyusutkan teks dengan `px-3.5` konstan + `grid-cols-[1fr]` → `grid-cols-[0fr]` (`300ms`) agar ikon chat hanya bergeser halus tanpa memantul setelah 5 detik atau saat scroll, serta mengganti foto profil **Lamona** di header chat dengan `/favicon.svg` (+ unit test).
+- **Verifikasi:** `bun run test -- --run` (`PASS` 51/51), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
+- **Tindakan Berikutnya:** Siap commit & push oleh Kenzo.
+- **Changelog:** [.changelog/2026-12-19_lamona-mobile-label-autohide.md](.changelog/2026-12-19_lamona-mobile-label-autohide.md)
 
 ### 2026-12-19 15:00 WIB — Fase 3 `PLANLAMONAORDERS`: Widget Live Chat Global Lamona (RAG) & Pembersihan Chat Lama (`COMPLETED ✅` — Approved 2026-12-19 15:08 WIB)
 - **Ringkasan:** Membangun live chat global **Lamona** (`LamonaChatWidget.tsx` + 2 unit test) pada tombol kanan bawah seluruh halaman via `Layout.astro` (tampilan layar penuh bergaya chat di mobile `< md` dengan tombol kembali & input menempel bawah + placeholder truncate, serta panel kanan bawah di `md+`; quick-prompt chips, link rujukan produk, `sessionStorage`), menghapus modul chat per-pesanan lama (`OrderChatPanel.tsx`, `chat-query.ts`, `chat-ws.ts`, `chat-ws.test.ts`), serta menyelaraskan `docs/PROJECT-STRUCTURE.md` & `docs/DESIGN-SYSTEM.md`.
@@ -31,15 +37,10 @@
 - **Tindakan Berikutnya:** Menunggu persetujuan akhir Kenzo untuk Fase 4 & penutupan `PLANSHADCNUIUX`.
 - **Changelog:** [.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md](.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md)
 
-### 2026-12-19 10:52 WIB — Fase 3 `PLANSHADCNUIUX`: Redesign Katalog, Detail Produk (Drawer/Sheet & Pesan Sekarang), QuantityStepper, Keranjang & Format `Rp{price}` (`COMPLETED ✅` — Approved 2026-12-19 10:54 WIB)
-- **Ringkasan:** Memigrasikan Katalog (`shadcn/ui` `Select`), Detail Produk (`PriceTierTable` tanpa kolom Status + badge **Diterapkan**, tombol **Pesan Sekarang**, `Drawer` mobile/tab & `Sheet` desktop **"Berhasil ditambahkan"**), `QuantityStepper` reusable, `/cart` (ikon hapus `size-5` sejajar stepper qty di kanan bawah di bawah harga, seleksi checkbox per item & **Pilih Semua**, **"Ringkasan Belanja"** tanpa deskripsi server & textarea alamat, tombol **"Lanjut ke Pembayaran"**), serta format harga `Rp{price}` tanpa spasi di seluruh halaman.
-- **Verifikasi:** `bun run test -- --run` (`PASS` 50/50), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
-- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 3 sebelum melanjutkan ke Fase 4 (Orders, Live Chat, Admin Panel, & Full Delivery Gate).
-- **Changelog:** [.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md](.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md)
-
 ## Arsip Checkpoint Terdahulu
 | Milestone / Fitur | Tanggal | Ringkasan | Changelog |
 | :--- | :---: | :--- | :--- |
+| Fase 3 `PLANSHADCNUIUX`: Katalog, Detail Produk (Drawer/Sheet), QuantityStepper, Keranjang & Format `Rp{price}` (`COMPLETED ✅`) | 2026-12-19 | Migrasi Katalog (`Select`), Detail Produk (`Drawer`/`Sheet`, `Pesan Sekarang`), `QuantityStepper`, `/cart` (checkbox seleksi, **Ringkasan Belanja**), & format `Rp{price}`. | [.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md](.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md) |
 | Fase 2 `PLANSHADCNUIUX`: Beranda Grid Vertikal, Login, Sonner Mobile & Dock Panel Akun (`COMPLETED ✅`) | 2026-12-18 | Grid vertikal terlaris di mobile, migrasi Beranda & Login ke `shadcn/ui`, Sonner mobile turun/naik, & panel Akun di `MobileDockNav`. | [.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md](.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md) |
 | Fase 1 `PLANSHADCNUIUX`: Mobile Bottom Dock, Scroll Header & Icon Keranjang (`COMPLETED ✅`) | 2026-12-18 | `MobileDockNav.tsx`, `CartIconButton.tsx`, `UserMenuPopover` Radix, & scroll header lintas layar (logo tengah di mobile). | [.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md](.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md) |
 | Fase 0 `PLANSHADCNUIUX`: Fondasi `shadcn/ui`, Sonner, Dialog, & DevToolbar Off (`COMPLETED ✅`) | 2026-12-18 | Menonaktifkan Astro Dev Toolbar, memasang 13 primitif `shadcn/ui` bertema Lamonte, Sonner `top-right`, & `ConfirmDialog` Radix. | [.changelog/2026-12-18_shadcn-ui-fase-0-fondasi.md](.changelog/2026-12-18_shadcn-ui-fase-0-fondasi.md) |
