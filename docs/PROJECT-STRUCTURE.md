@@ -19,6 +19,7 @@ lamonte-frontend-pretest/
 ├── public/
 │   ├── favicon.ico
 │   ├── favicon.svg
+│   ├── lamona.png                     # Foto profil chatbot Lamona pada live chat
 │   └── lamonte-logo.jpeg              # Logo resmi brand Lamonte (header & footer)
 ├── src/
 │   ├── components/
@@ -71,12 +72,16 @@ lamonte-frontend-pretest/
 │   │   ├── CartIconButton.tsx         # Tombol ikon keranjang + badge jumlah hydration-safe (md+)
 │   │   ├── LamonaChatWidget.tsx       # Floating Live Chat global chatbot RAG "Lamona" kanan bawah semua halaman
 │   │   ├── LamonaChatWidget.test.tsx  # Unit test komponen LamonaChatWidget
-│   │   ├── LoginForm.tsx              # Form login React (RHF + Zod, checkbox sandi, Google OAuth)
+│   │   ├── LoginForm.tsx              # Form login React (RHF + Zod, checkbox sandi, lupa sandi, Google, daftar)
 │   │   ├── LoginForm.test.tsx         # Unit test komponen LoginForm
 │   │   ├── MobileDockNav.tsx          # Bottom dock seluler (4 menu + panel Akun di antara header & dock)
 │   │   ├── MobileDockNav.test.tsx     # Unit test komponen MobileDockNav (3 test)
 │   │   ├── PromoCodeButton.tsx        # Tombol salin kode voucher dengan notifikasi toast
 │   │   ├── Providers.tsx              # QueryClientProvider wrapper untuk React islands
+│   │   ├── RegisterForm.tsx           # Form daftar akun React (RHF + Zod v4, auto-login, Google OAuth, link masuk)
+│   │   ├── RegisterForm.test.tsx      # Unit test komponen RegisterForm
+│   │   ├── ResetPasswordForm.tsx      # Form kirim email & konfirmasi atur ulang kata sandi (/reset-password)
+│   │   ├── ResetPasswordForm.test.tsx # Unit test komponen ResetPasswordForm
 │   │   ├── UserMenuPopover.tsx        # Trigger nama user + hamburger & popover menu akun (shadcn/ui Popover)
 │   │   └── UserMenuPopover.test.tsx   # Unit test komponen UserMenuPopover
 │   ├── layouts/
@@ -117,7 +122,8 @@ lamonte-frontend-pretest/
 │   │   │   │   │   ├── callback.ts    # BFF GET /api/auth/google/callback (tukar code & set sesi)
 │   │   │   │   │   └── index.ts       # BFF GET /api/auth/google (inisiasi PKCE + state)
 │   │   │   │   ├── login.ts           # BFF POST /api/auth/login (simpan token di cookie)
-│   │   │   │   └── logout.ts          # BFF POST /api/auth/logout (hapus cookie, 303 /)
+│   │   │   │   ├── logout.ts          # BFF POST /api/auth/logout (hapus cookie, 303 /)
+│   │   │   │   └── register.ts        # BFF POST /api/auth/register (daftar & auto-login cookie sesi)
 │   │   │   └── [...path].ts           # Catch-all BFF proxy /api/* (CSRF, Bearer, blokir webhooks/cron)
 │   │   ├── orders/
 │   │   │   ├── index.astro            # Halaman SSR daftar pesanan (/orders, requireUser)
@@ -127,7 +133,9 @@ lamonte-frontend-pretest/
 │   │   │   └── [slug].astro           # Halaman SSR detail produk (/products/[slug])
 │   │   ├── cart.astro                 # Halaman keranjang & checkout (/cart)
 │   │   ├── index.astro                # Halaman beranda SSR (Hero Banner, grid vertikal terlaris, & promo shadcn/ui)
-│   │   └── login.astro                # Halaman login SSR (shadcn/ui Card/Form + guard login + oauth_error)
+│   │   ├── login.astro                # Halaman login SSR ("Masuk ke Lamonte", guard login + oauth_error)
+│   │   ├── register.astro             # Halaman daftar akun SSR ("Daftar Akun Lamonte", guard login)
+│   │   └── reset-password.astro       # Halaman atur ulang kata sandi SSR (kirim tautan email & ?token=...)
 │   ├── stores/
 │   │   ├── cart.ts                    # Store keranjang Nanostores + persistensi localStorage v1
 │   │   ├── cart.test.ts               # Unit test jsdom untuk cart store

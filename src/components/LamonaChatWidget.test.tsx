@@ -58,7 +58,7 @@ describe("LamonaChatWidget", () => {
     expect(screen.getByText("Lamona")).toBeInTheDocument();
     expect(screen.getByAltText("Profil Lamona")).toHaveAttribute(
       "src",
-      "/favicon.svg",
+      "/lamona.png",
     );
 
     // Kirim pertanyaan via input + tombol Kirim

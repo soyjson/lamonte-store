@@ -48,5 +48,14 @@ describe("LoginForm", () => {
 
     expect(errorSpy).toHaveBeenCalledTimes(1);
     expect(errorSpy.mock.calls[0][0]).toContain("GOOGLE_CLIENT_ID");
+
+    expect(
+      screen.getByRole("link", { name: "Lupa kata sandi" }),
+    ).toHaveAttribute("href", "/reset-password");
+    expect(screen.getByText(/Belum memiliki akun\?/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Daftar" })).toHaveAttribute(
+      "href",
+      "/register?redirect=%2Forders",
+    );
   });
 });

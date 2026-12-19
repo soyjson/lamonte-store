@@ -24,6 +24,27 @@ export interface LoginRequest {
   password: string; // 1–128 karakter
 }
 
+export interface RegisterRequest {
+  name: string; // 2–100 karakter
+  email: string;
+  password: string; // 8–128 karakter
+}
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  password: string; // 8–128 karakter
+}
+
+export interface AuthMessageResponse {
+  data: {
+    message: string;
+  };
+}
+
 export interface AuthUser {
   id: number;
   email: string;

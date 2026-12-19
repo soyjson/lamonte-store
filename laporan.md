@@ -1,11 +1,29 @@
 # Laporan Progres Pengembangan — Lamonte Frontend Pretest
 
 ## Ringkasan Status Proyek
-- **Status Saat Ini:** `COMPLETED ✅` (Penyempurnaan Widget Live Chat Lamona disetujui pada `2026-12-19 15:43 WIB`)
-- **Plan Terakhir:** [docs/plans/PLANLAMONAORDERS.md](docs/plans/PLANLAMONAORDERS.md) (`COMPLETED`) & [docs/plans/PLANSHADCNUIUX.md](docs/plans/PLANSHADCNUIUX.md) (`COMPLETED`)
+- **Status Saat Ini:** `COMPLETED ✅` (Penyesuaian form `/reset-password` disetujui pada `2026-12-19 17:09 WIB`)
+- **Plan Terakhir:** [docs/plans/PLANAUTHFLOW.md](docs/plans/PLANAUTHFLOW.md) (`COMPLETED`)
 - **Tech Stack Terkunci:** Astro 7 (SSR `@astrojs/vercel`), React 19, Tailwind CSS v4, TanStack Query v5, Nanostores, React Hook Form + Zod v4, Vitest, Bun
 
 ## Log Checkpoint Terbaru
+
+### 2026-12-19 17:02 WIB — Penyesuaian Form `/reset-password` (`COMPLETED ✅` — Approved 2026-12-19 17:09 WIB)
+- **Ringkasan:** Menghapus teks *"Ingat kata sandi? Kembali ke Masuk"*, mengubah label menjadi **"Email terdaftar"**, menghapus placeholder `"nama@email.com"`, dan mengubah teks tombol menjadi **"Lanjut"** di `ResetPasswordForm.tsx` beserta pembaruan unit test `ResetPasswordForm.test.tsx`.
+- **Verifikasi:** `bun run test -- --run` (`PASS` 54/54), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`).
+- **Tindakan Berikutnya:** Siap commit & push oleh Kenzo.
+- **Changelog:** [.changelog/2026-12-19_reset-password-remove-login-link.md](.changelog/2026-12-19_reset-password-remove-login-link.md)
+
+### 2026-12-19 16:41 WIB — Fase 2 `PLANAUTHFLOW`: Frontend `/login`, `/register`, `/reset-password` & BFF Register (`COMPLETED ✅` — Approved 2026-12-19 16:42 WIB)
+- **Ringkasan:** Membangun BFF `POST /api/auth/register` (auto-login cookie `httpOnly`), menyederhanakan card `/login` tanpa logo & deskripsi dengan judul **"Masuk ke Lamonte"**, link **"Lupa kata sandi"** di bawah tombol Masuk, dan **"Belum memiliki akun? Daftar"** di bawah Google; membangun `/register` (**"Daftar Akun Lamonte"**, **"Sudah terdaftar? Masuk"**) dan `/reset-password` (kirim tautan email + buat sandi baru via `?token=...`), plus 3 unit test baru & sinkronisasi `docs/PROJECT-STRUCTURE.md`.
+- **Verifikasi:** `bun run test -- --run` (`PASS` 54/54), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`), audit `antislop` (`SLOP_COUNT=0`).
+- **Tindakan Berikutnya:** Siap commit & push oleh Kenzo.
+- **Changelog:** [.changelog/2026-12-19_auth-flow-fase-2-frontend.md](.changelog/2026-12-19_auth-flow-fase-2-frontend.md)
+
+### 2026-12-19 16:34 WIB — Fase 1 `PLANAUTHFLOW`: Backend Auth Register, Forgot Password & Reset Password (`COMPLETED ✅` — Approved 2026-12-19 16:36 WIB)
+- **Ringkasan:** Membangun `src/lib/password-reset.ts` (HMAC-SHA256 reset token single-use berdurasi 30 menit + Resend REST API mailer dengan fallback dev console), menambahkan `POST /api/auth/register` (auto-login), `POST /api/auth/forgot-password` (anti-enumerasi + rate limit), dan `POST /api/auth/reset-password` di backend, serta 4 unit test baru.
+- **Verifikasi:** Backend `bun test` (`PASS` 35 pass / 0 fail) & `bun run typecheck` (`PASS`).
+- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 1 sebelum melanjutkan ke Fase 2 (Frontend `/login`, `/register`, `/reset-password` & BFF register).
+- **Changelog:** [.changelog/2026-12-19_auth-flow-fase-1-backend.md](.changelog/2026-12-19_auth-flow-fase-1-backend.md)
 
 ### 2026-12-19 15:32 WIB — Penyempurnaan Widget Live Chat Lamona (Auto-Hide Label Mobile & Foto Profil `/favicon.svg`) (`COMPLETED ✅` — Approved 2026-12-19 15:43 WIB)
 - **Ringkasan:** Menampilkan teks **"Tanya Lamona"** pada tombol floating mobile (`< md`) saat halaman selesai dimuat lalu menyusutkan teks dengan `px-3.5` konstan + `grid-cols-[1fr]` → `grid-cols-[0fr]` (`300ms`) agar ikon chat hanya bergeser halus tanpa memantul setelah 5 detik atau saat scroll, serta mengganti foto profil **Lamona** di header chat dengan `/favicon.svg` (+ unit test).
@@ -19,27 +37,12 @@
 - **Tindakan Berikutnya:** Siap commit & push oleh Kenzo.
 - **Changelog:** [.changelog/2026-12-19_lamona-orders-fase-3-widget-cleanup.md](.changelog/2026-12-19_lamona-orders-fase-3-widget-cleanup.md)
 
-### 2026-12-19 14:29 WIB — Fase 2 `PLANLAMONAORDERS`: Backend RAG Engine & Endpoint Chatbot Lamona (`COMPLETED ✅` — Approved 2026-12-19 14:32 WIB)
-- **Ringkasan:** Membangun `lamona-kb.ts`, `lamona-rag.ts` (live PostgreSQL retrieval produk/tier/voucher + KB Lamonte, lexical/intent scoring, Google Gemini API via `x-goog-api-key` + fallback lokal grounded), endpoint publik `POST /api/assistant/chat` dengan Zod & rate limiting, pembaruan `.env.example`, serta 6 unit test backend.
-- **Verifikasi:** Backend `bun test` (`PASS` 31 pass / 0 fail) & `bun run typecheck` (`PASS`).
-- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 2 sebelum melanjutkan ke Fase 3 (Widget Floating Live Chat Lamona kanan bawah semua halaman & pembersihan chat pesanan lama).
-- **Changelog:** [.changelog/2026-12-19_lamona-orders-fase-2-rag-backend.md](.changelog/2026-12-19_lamona-orders-fase-2-rag-backend.md)
-
-### 2026-12-19 14:22 WIB — Fase 1 `PLANLAMONAORDERS`: Tab `/orders`, Route `/orders/[order_number]` & Hak Akses Pembayaran (`COMPLETED ✅` — Approved 2026-12-19 14:27 WIB)
-- **Ringkasan:** Menghilangkan ring/outline klik pada tab `/orders`, memigrasikan rute `/orders/[id]` → `/orders/[order_number]` (backend + frontend), menambahkan `POST /api/orders/:id/pay` + mengunci aksi bayar & batal khusus pemilik pesanan (admin non-pemilik read-only tanpa tombol/countdown), mengalihkan otomatis non-pemilik (`403`) kembali ke `/orders`, menghapus `<OrderChatPanel />` dari halaman detail pesanan, serta menambah unit test backend & frontend.
-- **Verifikasi:** Backend `bun test` (`PASS` 25 pass / 0 fail) & `typecheck` (`PASS`); Frontend `vitest` (`PASS` 52/52), `tsc --noEmit` (`PASS`), `astro build` (`PASS`).
-- **Tindakan Berikutnya:** Menunggu persetujuan Kenzo untuk Fase 1 sebelum melanjutkan ke Fase 2 (Backend RAG Engine & Endpoint Chatbot Lamona).
-- **Changelog:** [.changelog/2026-12-19_lamona-orders-fase-1-route-access.md](.changelog/2026-12-19_lamona-orders-fase-1-route-access.md)
-
-### 2026-12-19 11:01 WIB — Fase 4 `PLANSHADCNUIUX`: Redesign Orders, Live Chat, Admin Panel & Design System (`COMPLETED ✅` — Approved 2026-12-19 15:08 WIB)
-- **Ringkasan:** Memigrasikan halaman & komponen Pesanan (`OrderList` dengan `Tabs`, `OrderCountdown` dengan `Alert`+`Badge`, `OrderDetailView` dengan `Card`+`Table`+`Separator`, `OrderChatPanel` dengan `Card`+`Textarea`+`Button`, serta `orders/index.astro` & `orders/[id].astro` tanpa panah dekoratif), seluruh Panel Admin (`AdminDashboard` dengan `Tabs`, `StockAdjustmentForm`, `ProductPriceForm`, `CreateProductForm` dengan Radix `Checkbox`, `SalesReportSection` dengan `Card`+`Table`), serta menyelaraskan `docs/DESIGN-SYSTEM.md`.
-- **Verifikasi:** `bun run test -- --run` (`PASS` 50/50), `bunx tsc --noEmit` (`PASS`), `bun run build` (`PASS`), audit `antislop` `—`/`←`/`→` (`PASS` 0 temuan).
-- **Tindakan Berikutnya:** Menunggu persetujuan akhir Kenzo untuk Fase 4 & penutupan `PLANSHADCNUIUX`.
-- **Changelog:** [.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md](.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md)
-
 ## Arsip Checkpoint Terdahulu
 | Milestone / Fitur | Tanggal | Ringkasan | Changelog |
 | :--- | :---: | :--- | :--- |
+| Fase 2 `PLANLAMONAORDERS`: Backend RAG Engine & Endpoint Chatbot Lamona (`COMPLETED ✅`) | 2026-12-19 | `lamona-kb.ts`, `lamona-rag.ts` (live PostgreSQL retrieval + Gemini API + fallback lokal), `POST /api/assistant/chat`, & 6 unit test backend. | [.changelog/2026-12-19_lamona-orders-fase-2-rag-backend.md](.changelog/2026-12-19_lamona-orders-fase-2-rag-backend.md) |
+| Fase 1 `PLANLAMONAORDERS`: Tab `/orders`, Route `/orders/[order_number]` & Hak Akses Pembayaran (`COMPLETED ✅`) | 2026-12-19 | Hapus outline tab `/orders`, migrasi `/orders/[order_number]`, `POST /pay`, kunci bayar/batal khusus pemilik (admin read-only, 403 → `/orders`). | [.changelog/2026-12-19_lamona-orders-fase-1-route-access.md](.changelog/2026-12-19_lamona-orders-fase-1-route-access.md) |
+| Fase 4 `PLANSHADCNUIUX`: Redesign Orders, Live Chat, Admin Panel & Design System (`COMPLETED ✅`) | 2026-12-19 | Migrasi Orders, Admin Dashboard (3 tab `shadcn/ui`), & `docs/DESIGN-SYSTEM.md` ke `shadcn/ui` + `antislop`. | [.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md](.changelog/2026-12-19_shadcn-ui-fase-4-orders-admin.md) |
 | Fase 3 `PLANSHADCNUIUX`: Katalog, Detail Produk (Drawer/Sheet), QuantityStepper, Keranjang & Format `Rp{price}` (`COMPLETED ✅`) | 2026-12-19 | Migrasi Katalog (`Select`), Detail Produk (`Drawer`/`Sheet`, `Pesan Sekarang`), `QuantityStepper`, `/cart` (checkbox seleksi, **Ringkasan Belanja**), & format `Rp{price}`. | [.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md](.changelog/2026-12-19_shadcn-ui-fase-3-products-cart.md) |
 | Fase 2 `PLANSHADCNUIUX`: Beranda Grid Vertikal, Login, Sonner Mobile & Dock Panel Akun (`COMPLETED ✅`) | 2026-12-18 | Grid vertikal terlaris di mobile, migrasi Beranda & Login ke `shadcn/ui`, Sonner mobile turun/naik, & panel Akun di `MobileDockNav`. | [.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md](.changelog/2026-12-18_shadcn-ui-fase-2-home-login.md) |
 | Fase 1 `PLANSHADCNUIUX`: Mobile Bottom Dock, Scroll Header & Icon Keranjang (`COMPLETED ✅`) | 2026-12-18 | `MobileDockNav.tsx`, `CartIconButton.tsx`, `UserMenuPopover` Radix, & scroll header lintas layar (logo tengah di mobile). | [.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md](.changelog/2026-12-18_shadcn-ui-fase-1-navbar-dock.md) |

@@ -17,6 +17,9 @@ function buildQuery(params: Record<string, string | number | undefined>): string
 export const endpoints = {
   auth: {
     login: "/api/auth/login",
+    register: "/api/auth/register",
+    forgotPassword: "/api/auth/forgot-password",
+    resetPassword: "/api/auth/reset-password",
     google: "/api/auth/google",
     logout: "/api/auth/logout",
     me: "/api/auth/me",

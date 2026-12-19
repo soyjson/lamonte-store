@@ -91,6 +91,10 @@ export default function LoginForm({
 
   const locked = isSubmitting || redirecting || remaining > 0;
   const googleAuthHref = `/api/auth/google?redirect=${encodeURIComponent(redirectTo)}`;
+  const registerHref =
+    redirectTo && redirectTo !== "/"
+      ? `/register?redirect=${encodeURIComponent(redirectTo)}`
+      : "/register";
 
   async function onSubmit(values: LoginRequest) {
     try {
@@ -199,13 +203,24 @@ export default function LoginForm({
         </div>
       </div>
 
-      <Button type="submit" size="lg" disabled={locked} className="w-full">
-        {remaining > 0
-          ? `Tunggu ${remaining} dtk`
-          : isSubmitting || redirecting
-            ? "Memproses…"
-            : "Masuk"}
-      </Button>
+      <div className="space-y-2.5">
+        <Button type="submit" size="lg" disabled={locked} className="w-full">
+          {remaining > 0
+            ? `Tunggu ${remaining} dtk`
+            : isSubmitting || redirecting
+              ? "Memproses…"
+              : "Masuk"}
+        </Button>
+
+        <div className="text-center">
+          <a
+            href="/reset-password"
+            className="text-xs font-semibold text-brand-green hover:underline"
+          >
+            Lupa kata sandi
+          </a>
+        </div>
+      </div>
 
       <div className="relative flex items-center py-1">
         <Separator className="flex-1" />
@@ -257,6 +272,16 @@ export default function LoginForm({
           <span>Lanjutkan dengan Google</span>
         </a>
       </Button>
+
+      <p className="pt-1 text-center text-xs text-ink-muted">
+        Belum memiliki akun?{" "}
+        <a
+          href={registerHref}
+          className="font-semibold text-brand-green hover:underline"
+        >
+          Daftar
+        </a>
+      </p>
     </form>
   );
 }
